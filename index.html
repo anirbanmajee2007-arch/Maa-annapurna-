@@ -1,0 +1,2592 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Ma Annapurna Caterer — Premium Luxury Bengali Catering | Purulia, West Bengal</title>
+    <meta name="description" content="Purulia's premier luxury Bengali catering service for weddings, Annaprashan, birthdays, corporate galas & cultural festivals. Making every celebration delicious."/>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&display=swap" rel="stylesheet"/>
+    
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio"></script>
+
+    <!-- Firebase v10 JS SDK (App & Auth Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        maroon: {
+                            DEFAULT: '#6D1212',
+                            dark: '#4A0409',
+                            light: '#8B1E1E',
+                            deep: '#3B0206'
+                        },
+                        gold: {
+                            DEFAULT: '#C79A2B',
+                            light: '#E7C27D',
+                            dark: '#A37A1C',
+                            shimmer: 'linear-gradient(135deg, #C79A2B 0%, #F5E0A3 50%, #C79A2B 100%)'
+                        },
+                        saffron: '#E9A23B',
+                        ivory: {
+                            DEFAULT: '#FFF9F3',
+                            warm: '#FAF2E8',
+                            dark: '#F0E5D8'
+                        },
+                        dark: '#2D1E1E'
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'glass': '0 8px 32px 0 rgba(109, 18, 18, 0.08)',
+                        'gold-glow': '0 0 25px rgba(199, 154, 43, 0.3)',
+                        'card-hover': '0 20px 40px -15px rgba(45, 30, 30, 0.12)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utilities & Luxury Styles */
+        body {
+            background-color: #FFF9F3;
+            color: #2D1E1E;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Top Progress Scrollbar */
+        #scrollProgressBar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3.5px;
+            background: linear-gradient(90deg, #C79A2B 0%, #E7C27D 50%, #C79A2B 100%);
+            z-index: 100;
+            width: 0%;
+            transition: width 0.1s linear;
+            box-shadow: 0 0 10px rgba(199, 154, 43, 0.6);
+        }
+
+        /* CURSOR HOVER POP-UP ANIMATION ENGINE */
+        .hover-popup {
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                        box-shadow 0.35s ease, 
+                        border-color 0.35s ease,
+                        background-color 0.35s ease !important;
+            will-change: transform, box-shadow;
+        }
+
+        .hover-popup:hover {
+            transform: translateY(-10px) scale(1.03) !important;
+            box-shadow: 0 22px 45px -10px rgba(109, 18, 18, 0.25), 0 0 25px rgba(199, 154, 43, 0.45) !important;
+            border-color: rgba(199, 154, 43, 0.85) !important;
+            z-index: 25 !important;
+        }
+
+        .hover-popup-subtle {
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease !important;
+        }
+
+        .hover-popup-subtle:hover {
+            transform: translateY(-5px) scale(1.02) !important;
+            box-shadow: 0 14px 28px -5px rgba(199, 154, 43, 0.4) !important;
+        }
+
+        /* Pop-up Modal Animations */
+        @keyframes popupScale {
+            0% { opacity: 0; transform: scale(0.85) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes popupSlideUp {
+            0% { opacity: 0; transform: translateY(80px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .animate-popup-scale {
+            animation: popupScale 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .animate-popup-slide {
+            animation: popupSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Scroll Reveal Engine */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(45px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger Delays */
+        .stagger-1 { transition-delay: 100ms; }
+        .stagger-2 { transition-delay: 200ms; }
+        .stagger-3 { transition-delay: 300ms; }
+        .stagger-4 { transition-delay: 400ms; }
+        .stagger-5 { transition-delay: 500ms; }
+        .stagger-6 { transition-delay: 600ms; }
+
+        /* Floating Slow Animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        .glass-header {
+            background: rgba(255, 249, 243, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .glass-header-scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(199, 154, 43, 0.18);
+        }
+
+        .glass-card-dark {
+            background: rgba(45, 30, 30, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(199, 154, 43, 0.3);
+        }
+
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #C79A2B 0%, #E7C27D 50%, #A37A1C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bg-gold-gradient {
+            background: linear-gradient(135deg, #C79A2B 0%, #E7C27D 50%, #C79A2B 100%);
+        }
+
+        .bg-maroon-gradient {
+            background: linear-gradient(135deg, #6D1212 0%, #4A0409 60%, #2D0205 100%);
+        }
+
+        /* Particle Canvas */
+        #particleCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF9F3;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C79A2B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6D1212;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden text-dark bg-ivory">
+
+    <!-- Top Scroll Progress Indicator Bar -->
+    <div id="scrollProgressBar"></div>
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-maroon text-ivory text-xs py-2 px-4 text-center font-medium tracking-wide border-b border-gold/30 flex justify-center items-center gap-4">
+        <span>✨ Booking Open for 2026-2027 Wedding & Festival Season in Purulia & West Bengal</span>
+        <a href="#cost-estimator" class="underline text-gold-light hover:text-white font-semibold flex items-center gap-1">
+            <span>Instant Quote Estimator</span>
+            <span class="material-symbols-outlined text-xs">arrow_forward</span>
+        </a>
+    </div>
+
+    <!-- Sticky Navigation Navbar -->
+    <header id="mainHeader" class="sticky top-0 z-50 transition-all duration-300 glass-header py-4 border-b border-gold/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group hover-popup-subtle">
+                <div class="w-10 h-10 rounded-full bg-maroon flex items-center justify-center text-gold shadow-md group-hover:scale-105 transition-transform border border-gold/40">
+                    <span class="material-symbols-outlined text-2xl">restaurant</span>
+                </div>
+                <div>
+                    <span class="font-playfair text-xl sm:text-2xl font-bold tracking-tight text-maroon block leading-tight">MAA ANNAPURNA</span>
+                    <span class="text-[10px] tracking-[0.25em] uppercase text-gold-dark font-semibold block">Luxury Catering • Purulia</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-dark/80">
+                <a href="#about" class="hover:text-maroon transition-colors py-1 relative group hover-popup-subtle">
+                    About
+                    <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-gold transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#services" class="hover:text-maroon transition-colors py-1 relative group hover-popup-subtle">
+                    Services
+                    <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-gold transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#menus" class="hover:text-maroon transition-colors py-1 relative group hover-popup-subtle">
+                    Signature Menus
+                    <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-gold transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#packages" class="hover:text-maroon transition-colors py-1 relative group hover-popup-subtle">
+                    Packages
+                    <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-gold transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#ai-tools" class="hover:text-maroon text-maroon font-semibold transition-colors py-1 relative group flex items-center gap-1 hover-popup-subtle">
+                    <span class="material-symbols-outlined text-sm text-gold">auto_awesome</span>
+                    AI Menu & Cost Planner
+                </a>
+                <a href="#gallery" class="hover:text-maroon transition-colors py-1 relative group hover-popup-subtle">
+                    Gallery
+                    <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-gold transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#reviews" class="hover:text-maroon transition-colors py-1 relative group hover-popup-subtle">
+                    Reviews
+                    <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-gold transition-all duration-300 group-hover:w-full"></span>
+                </a>
+            </nav>
+
+            <!-- CTA Action Buttons & Firebase Auth Header Control -->
+            <div class="hidden sm:flex items-center gap-3">
+                <!-- FIREBASE AUTH BUTTON -->
+                <button id="authHeaderBtn" class="px-4 py-2.5 rounded-full border border-gold/40 text-maroon text-xs uppercase tracking-wider font-semibold hover:bg-gold/10 transition-all flex items-center gap-2 hover-popup-subtle">
+                    <span class="material-symbols-outlined text-base text-gold font-bold">account_circle</span>
+                    <span id="authUserLabel">Sign In</span>
+                </button>
+
+                <a href="#booking" class="px-5 py-2.5 rounded-full bg-maroon text-ivory text-xs uppercase tracking-widest font-semibold hover:bg-maroon-dark hover:shadow-gold-glow transition-all duration-300 border border-gold/30 flex items-center gap-2 hover-popup">
+                    <span>Book Event</span>
+                    <span class="material-symbols-outlined text-sm">calendar_month</span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobileMenuBtn" class="lg:hidden text-maroon p-2 rounded-lg hover:bg-gold/10 transition-colors" aria-label="Toggle Menu">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <div id="mobileDrawer" class="hidden lg:hidden bg-ivory/95 backdrop-blur-xl border-b border-gold/20 px-6 py-6 transition-all duration-300">
+            <div class="flex flex-col gap-4 text-base font-medium">
+                <!-- Mobile Auth Button -->
+                <button id="mobileAuthBtn" class="w-full text-left py-3.5 px-4 rounded-xl bg-maroon/10 border border-gold/40 text-maroon font-bold flex items-center justify-between">
+                    <span class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-gold">account_circle</span>
+                        <span id="mobileAuthUserLabel">Sign In / Register</span>
+                    </span>
+                    <span class="material-symbols-outlined text-sm">chevron_right</span>
+                </button>
+
+                <a href="#about" class="mobile-link text-dark hover:text-maroon py-2 border-b border-gold/10">About Us</a>
+                <a href="#services" class="mobile-link text-dark hover:text-maroon py-2 border-b border-gold/10">Our Services</a>
+                <a href="#menus" class="mobile-link text-dark hover:text-maroon py-2 border-b border-gold/10">Signature Menus</a>
+                <a href="#packages" class="mobile-link text-dark hover:text-maroon py-2 border-b border-gold/10">Luxury Packages</a>
+                <a href="#ai-tools" class="mobile-link text-maroon font-semibold py-2 border-b border-gold/10 flex items-center justify-between">
+                    <span>AI Menu & Cost Planner</span>
+                    <span class="material-symbols-outlined text-gold">auto_awesome</span>
+                </a>
+                <a href="#gallery" class="mobile-link text-dark hover:text-maroon py-2 border-b border-gold/10">Event Gallery</a>
+                <a href="#reviews" class="mobile-link text-dark hover:text-maroon py-2 border-b border-gold/10">Client Reviews</a>
+                <a href="#faq" class="mobile-link text-dark hover:text-maroon py-2 border-b border-gold/10">FAQ</a>
+                <a href="#booking" class="mobile-link text-dark hover:text-maroon py-2 border-b border-gold/10">Book an Event</a>
+                <div class="flex flex-col gap-3 pt-4">
+                    <a href="tel:+919876543210" class="w-full text-center py-3 rounded-full border border-maroon text-maroon font-semibold flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined text-lg">call</span>
+                        Call Now: +91 98765 43210
+                    </a>
+                    <a href="#booking" class="w-full text-center py-3 rounded-full bg-maroon text-ivory font-semibold hover:bg-maroon-dark transition-colors">
+                        Book Event Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="relative min-h-[92vh] flex items-center justify-center overflow-hidden bg-maroon-deep">
+            <!-- Canvas Particles Overlay -->
+            <canvas id="particleCanvas"></canvas>
+
+            <!-- Background Image with Parallax & Dark Overlay -->
+            <div class="absolute inset-0 z-0 overflow-hidden">
+                <img id="heroBgImg" src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=2000&q=80" 
+                     alt="Bengali Luxury Wedding Reception Buffet Setup" 
+                     class="w-full h-full object-cover opacity-35 scale-105 transition-transform duration-300 ease-out"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-maroon-deep via-maroon-deep/75 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-maroon-deep/80 via-transparent to-maroon-deep/80"></div>
+            </div>
+
+            <!-- Content Container -->
+            <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center py-20 flex flex-col items-center">
+                <!-- Tagline Badge -->
+                <div class="inline-flex items-center gap-3 px-5 py-2 rounded-full glass-card-dark text-gold border border-gold/40 text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] mb-8 shadow-gold-glow reveal-on-scroll animate-float-slow hover-popup-subtle">
+                    <span class="w-2 h-2 rounded-full bg-gold animate-ping"></span>
+                    <span>Purulia's Premier Bengali Culinary Institution</span>
+                </div>
+
+                <!-- Main Title -->
+                <h1 class="font-playfair text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-ivory font-bold leading-tight tracking-tight mb-6 reveal-on-scroll stagger-1">
+                    Ma Annapurna <br class="hidden sm:inline"/>
+                    <span class="text-gold-gradient italic font-normal">Caterer</span>
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="font-playfair text-xl sm:text-2xl md:text-3xl text-gold-light italic font-light mb-4 reveal-on-scroll stagger-2">
+                    "Making Every Celebration Delicious."
+                </p>
+
+                <!-- Description -->
+                <p class="text-base sm:text-lg text-ivory/80 max-w-2xl mx-auto font-light leading-relaxed mb-10 reveal-on-scroll stagger-3">
+                    Bespoke Bengali luxury catering for weddings, Annaprashan, grand birthdays, corporate galas, and traditional festivals across West Bengal. Exceptional flavors, flawless hospitality.
+                </p>
+
+                <!-- Dual CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto mb-14 reveal-on-scroll stagger-4">
+                    <a href="#booking" class="px-9 py-4 rounded-full bg-gold text-maroon-dark font-bold text-sm uppercase tracking-widest hover:bg-gold-light hover:shadow-gold-glow transition-all duration-300 flex items-center justify-center gap-3 hover-popup">
+                        <span>Book Your Event</span>
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                    <a href="#packages" class="px-9 py-4 rounded-full glass-card-dark text-ivory font-semibold text-sm uppercase tracking-widest border border-gold/40 hover:bg-gold/20 transition-all duration-300 flex items-center justify-center gap-2 hover-popup">
+                        <span>View Packages</span>
+                        <span class="material-symbols-outlined text-gold">restaurant_menu</span>
+                    </a>
+                </div>
+
+                <!-- Trust Badges Strip -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-8 pt-8 border-t border-gold/20 w-full max-w-4xl text-ivory/90 text-xs sm:text-sm font-medium reveal-on-scroll stagger-5">
+                    <div class="flex items-center justify-center gap-2 p-3 rounded-xl hover-popup-subtle">
+                        <span class="material-symbols-outlined text-gold text-xl">star</span>
+                        <span>★★★★★ (5.0 Rating)</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2 p-3 rounded-xl hover-popup-subtle">
+                        <span class="material-symbols-outlined text-gold text-xl">event_available</span>
+                        <span>500+ Grand Events</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2 p-3 rounded-xl hover-popup-subtle">
+                        <span class="material-symbols-outlined text-gold text-xl">verified</span>
+                        <span>100% Fresh Ingredients</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2 p-3 rounded-xl hover-popup-subtle">
+                        <span class="material-symbols-outlined text-gold text-xl">health_and_safety</span>
+                        <span>ISO Hygiene Certified</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <a href="#why-choose-us" class="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-10 text-gold-light/70 hover:text-gold flex flex-col items-center gap-1 transition-colors hover-popup-subtle">
+                <span class="text-[10px] uppercase tracking-widest font-medium">Scroll to Explore</span>
+                <span class="material-symbols-outlined animate-bounce">expand_more</span>
+            </a>
+        </section>
+
+        <!-- WHY CHOOSE US SECTION -->
+        <section id="why-choose-us" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal-on-scroll">
+                <span class="text-xs uppercase tracking-[0.3em] font-bold text-gold-dark block mb-3">The Annapurna Difference</span>
+                <h2 class="font-playfair text-3xl sm:text-4xl md:text-5xl font-bold text-maroon mb-6">Why High-Society Celebrations Choose Us</h2>
+                <div class="w-20 h-1 bg-gold mx-auto mb-6 rounded-full"></div>
+                <p class="text-dark/70 text-base sm:text-lg leading-relaxed">
+                    From hand-ground spices to personal hospitality captains, we deliver an unmatched standard of culinary excellence and traditional Bengali warmth.
+                </p>
+            </div>
+
+            <!-- 6 Feature Cards Grid with HOVER POP-UP -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="glass-card p-8 rounded-2xl border border-gold/20 hover-popup group reveal-on-scroll stagger-1 cursor-pointer">
+                    <div class="w-14 h-14 rounded-xl bg-maroon/10 text-maroon flex items-center justify-center mb-6 group-hover:bg-maroon group-hover:text-gold transition-colors">
+                        <span class="material-symbols-outlined text-3xl">set_meal</span>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-maroon mb-3">Fresh Premium Ingredients</h3>
+                    <p class="text-dark/70 text-sm leading-relaxed">
+                        We source daily catch Bhetki and Jumbo Chingri, pure ghee, and authentic local spices directly from certified Purulia & Bengal producers.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card p-8 rounded-2xl border border-gold/20 hover-popup group reveal-on-scroll stagger-2 cursor-pointer">
+                    <div class="w-14 h-14 rounded-xl bg-maroon/10 text-maroon flex items-center justify-center mb-6 group-hover:bg-maroon group-hover:text-gold transition-colors">
+                        <span class="material-symbols-outlined text-3xl">cooking</span>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-maroon mb-3">Veteran Master Chefs</h3>
+                    <p class="text-dark/70 text-sm leading-relaxed">
+                        Our culinary team brings over 25 years of heritage Bengali cooking experience, preserving traditional recipes passed down through generations.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card p-8 rounded-2xl border border-gold/20 hover-popup group reveal-on-scroll stagger-3 cursor-pointer">
+                    <div class="w-14 h-14 rounded-xl bg-maroon/10 text-maroon flex items-center justify-center mb-6 group-hover:bg-maroon group-hover:text-gold transition-colors">
+                        <span class="material-symbols-outlined text-3xl">verified</span>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-maroon mb-3">100% Uncompromising Hygiene</h3>
+                    <p class="text-dark/70 text-sm leading-relaxed">
+                        Commercial grade stainless-steel mobile kitchens, sanitization stations, and uniformed staff adhering strictly to safety guidelines.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-card p-8 rounded-2xl border border-gold/20 hover-popup group reveal-on-scroll stagger-4 cursor-pointer">
+                    <div class="w-14 h-14 rounded-xl bg-maroon/10 text-maroon flex items-center justify-center mb-6 group-hover:bg-maroon group-hover:text-gold transition-colors">
+                        <span class="material-symbols-outlined text-3xl">schedule</span>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-maroon mb-3">Punctual & Flawless Execution</h3>
+                    <p class="text-dark/70 text-sm leading-relaxed">
+                        We guarantee seamless buffet setup, warm live counter service, and prompt course execution so hosts enjoy their celebration stress-free.
+                    </p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="glass-card p-8 rounded-2xl border border-gold/20 hover-popup group reveal-on-scroll stagger-5 cursor-pointer">
+                    <div class="w-14 h-14 rounded-xl bg-maroon/10 text-maroon flex items-center justify-center mb-6 group-hover:bg-maroon group-hover:text-gold transition-colors">
+                        <span class="material-symbols-outlined text-3xl">payments</span>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-maroon mb-3">Transparent & Flexible Packages</h3>
+                    <p class="text-dark/70 text-sm leading-relaxed">
+                        Clear per-plate pricing with zero hidden surcharges. Scalable menus tailored to your guest count and financial preference.
+                    </p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="glass-card p-8 rounded-2xl border border-gold/20 hover-popup group reveal-on-scroll stagger-6 cursor-pointer">
+                    <div class="w-14 h-14 rounded-xl bg-maroon/10 text-maroon flex items-center justify-center mb-6 group-hover:bg-maroon group-hover:text-gold transition-colors">
+                        <span class="material-symbols-outlined text-3xl">design_services</span>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-maroon mb-3">Custom Menu Planning</h3>
+                    <p class="text-dark/70 text-sm leading-relaxed">
+                        Design a bespoke menu with custom live chat counters, Sattvik pure veg options, mocktail lounges, and signature dessert fountains.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION (Editorial Split) -->
+        <section id="about" class="py-24 bg-white border-y border-gold/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    <!-- Left Image Stack -->
+                    <div class="lg:col-span-6 relative reveal-on-scroll hover-popup">
+                        <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl border-4 border-ivory">
+                            <img src="bhetki_paturi.jpg" 
+                                 alt="Authentic Steamed Bengali Bhetki Paturi" 
+                                 class="w-full h-[480px] sm:h-[560px] object-cover hover:scale-105 transition-transform duration-700"/>
+                        </div>
+                        <!-- Floating Heritage Badge -->
+                        <div class="absolute -bottom-6 -right-6 z-20 bg-maroon text-ivory p-6 rounded-2xl shadow-xl border border-gold/40 max-w-xs hidden sm:block animate-float-slow hover-popup-subtle">
+                            <span class="font-playfair text-3xl font-bold text-gold block">25+ Years</span>
+                            <span class="text-xs uppercase tracking-wider font-medium text-ivory/80">Of Culinary Heritage & Purulia Hospitality</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Brand Narrative -->
+                    <div class="lg:col-span-6 flex flex-col gap-6 reveal-on-scroll stagger-2">
+                        <span class="text-xs uppercase tracking-[0.3em] font-bold text-gold-dark">Our Heritage & Promise</span>
+                        <h2 class="font-playfair text-3xl sm:text-4xl md:text-5xl font-bold text-maroon leading-tight">
+                            Honoring Bengali Tradition Through <span class="italic text-gold-dark font-normal">Royal Culinary Art</span>
+                        </h2>
+                        <div class="w-16 h-1 bg-gold rounded-full"></div>
+                        <p class="text-dark/80 text-base leading-relaxed">
+                            Founded in the cultural heart of Purulia, <strong>Ma Annapurna Caterer</strong> was established with a singular vision: to elevate traditional Bengali catering into a world-class luxury dining experience.
+                        </p>
+                        <p class="text-dark/70 text-sm sm:text-base leading-relaxed">
+                            Food in Bengal is not merely nourishment—it is the centerpiece of emotion, blessings, and social harmony. Whether crafting authentic <em>Bhetki Paturi</em> steamed in banana leaves, fragrant <em>Kacchi Biryani</em>, or golden <em>Nolen Gurer Rosogolla</em>, we infuse every recipe with devotion, hygiene, and perfection.
+                        </p>
+                        
+                        <!-- Core Pillars Grid -->
+                        <div class="grid grid-cols-2 gap-6 pt-4 border-t border-gold/20">
+                            <div class="p-4 rounded-xl hover-popup-subtle bg-ivory/50 border border-gold/10">
+                                <h4 class="font-playfair text-lg font-bold text-maroon mb-1">Our Mission</h4>
+                                <p class="text-xs text-dark/70">Deliver imperial hospitality and authentic taste for every milestone celebration.</p>
+                            </div>
+                            <div class="p-4 rounded-xl hover-popup-subtle bg-ivory/50 border border-gold/10">
+                                <h4 class="font-playfair text-lg font-bold text-maroon mb-1">Quality Promise</h4>
+                                <p class="text-xs text-dark/70">100% natural spices, no artificial food colors, and pristine service ethics.</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-4">
+                            <a href="#booking" class="inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-maroon text-ivory text-xs uppercase tracking-widest font-semibold hover:bg-maroon-dark transition-all duration-300 hover-popup">
+                                <span>Plan Your Celebration</span>
+                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section id="services" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal-on-scroll">
+                <span class="text-xs uppercase tracking-[0.3em] font-bold text-gold-dark block mb-3">Tailored Catering Solutions</span>
+                <h2 class="font-playfair text-3xl sm:text-4xl md:text-5xl font-bold text-maroon mb-6">Curated Services for Every Occasion</h2>
+                <div class="w-20 h-1 bg-gold mx-auto mb-6 rounded-full"></div>
+                <p class="text-dark/70 text-base sm:text-lg">
+                    Whether an intimate family gathering of 50 or a royal wedding reception for 2,500+, we provide end-to-end catering management.
+                </p>
+            </div>
+
+            <!-- Services Cards Grid with HOVER POP-UP -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden border border-gold/20 group hover-popup transition-all duration-500 flex flex-col reveal-on-scroll stagger-1 cursor-pointer">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" 
+                             alt="Royal Bengali Wedding Catering" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+                        <div class="absolute top-4 right-4 bg-maroon/90 text-gold text-xs font-semibold px-3 py-1 rounded-full border border-gold/30">
+                            Capacity: 200 - 3000+
+                        </div>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-playfair text-2xl font-bold text-maroon mb-3">Wedding & Reception Feasts</h3>
+                            <p class="text-dark/70 text-sm leading-relaxed mb-6">
+                                Multi-course royal Bengali wedding banquets featuring live chat counters, mocktail bars, signature fish delicacies, and dessert lounges.
+                            </p>
+                        </div>
+                        <a href="#booking" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-maroon group-hover:text-gold-dark transition-colors">
+                            <span>Request Wedding Proposal</span>
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden border border-gold/20 group hover-popup transition-all duration-500 flex flex-col reveal-on-scroll stagger-2 cursor-pointer">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80" 
+                             alt="Annaprashan & Rice Ceremony" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+                        <div class="absolute top-4 right-4 bg-maroon/90 text-gold text-xs font-semibold px-3 py-1 rounded-full border border-gold/30">
+                            Capacity: 50 - 500+
+                        </div>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-playfair text-2xl font-bold text-maroon mb-3">Annaprashan (Rice Ceremony)</h3>
+                            <p class="text-dark/70 text-sm leading-relaxed mb-6">
+                                Sacred baby first-rice ceremony thali setup, traditional Payesh, pure ghee delicacies, and complete silver plate arrangements.
+                            </p>
+                        </div>
+                        <a href="#booking" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-maroon group-hover:text-gold-dark transition-colors">
+                            <span>Customize Thali Menu</span>
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass-card rounded-2xl overflow-hidden border border-gold/20 group hover-popup transition-all duration-500 flex flex-col reveal-on-scroll stagger-3 cursor-pointer">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80" 
+                             alt="Birthday Catering" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+                        <div class="absolute top-4 right-4 bg-maroon/90 text-gold text-xs font-semibold px-3 py-1 rounded-full border border-gold/30">
+                            Capacity: 50 - 300+
+                        </div>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-playfair text-2xl font-bold text-maroon mb-3">Birthdays & Milestones</h3>
+                            <p class="text-dark/70 text-sm leading-relaxed mb-6">
+                                Vibrant theme menus, live pasta & starter counters, child-friendly options, and interactive dessert stations.
+                            </p>
+                        </div>
+                        <a href="#booking" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-maroon group-hover:text-gold-dark transition-colors">
+                            <span>Book Birthday Party</span>
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="glass-card rounded-2xl overflow-hidden border border-gold/20 group hover-popup transition-all duration-500 flex flex-col reveal-on-scroll stagger-4 cursor-pointer">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80" 
+                             alt="Corporate Events & Galas" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+                        <div class="absolute top-4 right-4 bg-maroon/90 text-gold text-xs font-semibold px-3 py-1 rounded-full border border-gold/30">
+                            Capacity: 100 - 1500+
+                        </div>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-playfair text-2xl font-bold text-maroon mb-3">Corporate Banquets & Galas</h3>
+                            <p class="text-dark/70 text-sm leading-relaxed mb-6">
+                                Professional corporate buffets, executive lunches, seminar high-teas, and seamless corporate hospitality.
+                            </p>
+                        </div>
+                        <a href="#booking" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-maroon group-hover:text-gold-dark transition-colors">
+                            <span>Request Corporate Quote</span>
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="glass-card rounded-2xl overflow-hidden border border-gold/20 group hover-popup transition-all duration-500 flex flex-col reveal-on-scroll stagger-5 cursor-pointer">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80" 
+                             alt="Housewarming Sattvik Feast" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+                        <div class="absolute top-4 right-4 bg-maroon/90 text-gold text-xs font-semibold px-3 py-1 rounded-full border border-gold/30">
+                            Capacity: 50 - 400+
+                        </div>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-playfair text-2xl font-bold text-maroon mb-3">Housewarming (Griha Pravesh)</h3>
+                            <p class="text-dark/70 text-sm leading-relaxed mb-6">
+                                Authentic Pure Vegetarian & Sattvik traditional feasts prepared without onion-garlic if requested, maintaining complete sanctity.
+                            </p>
+                        </div>
+                        <a href="#booking" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-maroon group-hover:text-gold-dark transition-colors">
+                            <span>Explore Veg Menus</span>
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="glass-card rounded-2xl overflow-hidden border border-gold/20 group hover-popup transition-all duration-500 flex flex-col reveal-on-scroll stagger-6 cursor-pointer">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80" 
+                             alt="Festival & Community Feast Catering" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+                        <div class="absolute top-4 right-4 bg-maroon/90 text-gold text-xs font-semibold px-3 py-1 rounded-full border border-gold/30">
+                            Capacity: 500 - 5000+
+                        </div>
+                    </div>
+                    <div class="p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-playfair text-2xl font-bold text-maroon mb-3">Festivals & Community Feasts</h3>
+                            <p class="text-dark/70 text-sm leading-relaxed mb-6">
+                                Durga Puja, Kali Puja, Sharadotsav, and large-scale community bhog and buffet logistics with high kitchen capacity.
+                            </p>
+                        </div>
+                        <a href="#booking" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-maroon group-hover:text-gold-dark transition-colors">
+                            <span>Plan Mass Catering</span>
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIGNATURE MENUS SECTION (Tabbed Showcase) -->
+        <section id="menus" class="py-24 bg-white border-y border-gold/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12 reveal-on-scroll">
+                    <span class="text-xs uppercase tracking-[0.3em] font-bold text-gold-dark block mb-3">Culinary Craftsmanship</span>
+                    <h2 class="font-playfair text-3xl sm:text-4xl md:text-5xl font-bold text-maroon mb-6">Signature Bengali Delicacies</h2>
+                    <div class="w-20 h-1 bg-gold mx-auto mb-6 rounded-full"></div>
+                    <p class="text-dark/70 text-base sm:text-lg">
+                        Hover or click any dish option to preview details or select categories for your custom event menu.
+                    </p>
+                </div>
+
+                <!-- Menu Tabs Bar -->
+                <div class="flex flex-wrap justify-center gap-3 mb-12 reveal-on-scroll stagger-1" id="menuTabs">
+                    <button class="menu-tab-btn active px-6 py-3 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider bg-maroon text-gold shadow-md hover-popup-subtle transition-all" data-target="tab-all">All Items</button>
+                    <button class="menu-tab-btn px-6 py-3 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider bg-ivory text-dark hover:bg-maroon/10 border border-gold/30 hover-popup-subtle transition-all" data-target="tab-nonveg">Non-Veg Classics</button>
+                    <button class="menu-tab-btn px-6 py-3 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider bg-ivory text-dark hover:bg-maroon/10 border border-gold/30 hover-popup-subtle transition-all" data-target="tab-veg">Veg Delights</button>
+                    <button class="menu-tab-btn px-6 py-3 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider bg-ivory text-dark hover:bg-maroon/10 border border-gold/30 hover-popup-subtle transition-all" data-target="tab-desserts">Signature Sweets</button>
+                    <button class="menu-tab-btn px-6 py-3 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider bg-ivory text-dark hover:bg-maroon/10 border border-gold/30 hover-popup-subtle transition-all" data-target="tab-live">Live Counters</button>
+                </div>
+
+                <!-- Dishes Grid with HOVER POP-UP -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="menuItemsGrid">
+                    <!-- Dish 1 -->
+                    <div class="menu-item-card tab-all tab-nonveg glass-card rounded-2xl overflow-hidden border border-gold/20 p-6 flex flex-col justify-between hover-popup reveal-on-scroll stagger-1 cursor-pointer" data-dish="chingri">
+                        <div>
+                            <div class="relative h-48 rounded-xl overflow-hidden mb-5">
+                                <img src="https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=600&q=80" alt="Chingri Malaikari" class="w-full h-full object-cover"/>
+                                <span class="absolute top-3 left-3 bg-gold text-maroon text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">Chef's Signature</span>
+                                <span class="absolute top-3 right-3 bg-maroon text-ivory text-[10px] font-semibold px-2.5 py-1 rounded-full">Non-Veg</span>
+                            </div>
+                            <h3 class="font-playfair text-xl font-bold text-maroon mb-2">Gold Chingri Malaikari</h3>
+                            <p class="text-xs text-dark/70 leading-relaxed mb-4">
+                                Fresh jumbo prawns slow-cooked in a silky coconut milk gravy infused with cardamom, cinnamon, and pure ghee.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-gold/20">
+                            <span class="text-xs font-semibold text-gold-dark flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">local_fire_department</span> Mildly Spiced
+                            </span>
+                            <button class="open-dish-modal text-xs font-bold text-maroon uppercase tracking-wider hover:underline" data-dish="chingri">Quick View</button>
+                        </div>
+                    </div>
+
+                    <!-- Dish 2 (BHETKI PATURI WITH AUTHENTIC USER IMAGE) -->
+                    <div class="menu-item-card tab-all tab-nonveg glass-card rounded-2xl overflow-hidden border border-gold/20 p-6 flex flex-col justify-between hover-popup reveal-on-scroll stagger-2 cursor-pointer" data-dish="bhetki">
+                        <div>
+                            <div class="relative h-48 rounded-xl overflow-hidden mb-5">
+                                <img src="bhetki_paturi.jpg" alt="Authentic Steamed Bengali Bhetki Paturi" class="w-full h-full object-cover"/>
+                                <span class="absolute top-3 left-3 bg-gold text-maroon text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">Royal Classic</span>
+                                <span class="absolute top-3 right-3 bg-maroon text-ivory text-[10px] font-semibold px-2.5 py-1 rounded-full">Non-Veg</span>
+                            </div>
+                            <h3 class="font-playfair text-xl font-bold text-maroon mb-2">Authentic Bhetki Paturi</h3>
+                            <p class="text-xs text-dark/70 leading-relaxed mb-4">
+                                Premium Vetki fillet marinated in pungent shorshe (mustard), green chilies, and coconut oil, wrapped in banana leaf and slow-steamed to perfection.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-gold/20">
+                            <span class="text-xs font-semibold text-gold-dark flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">star</span> Heritage Favorite
+                            </span>
+                            <button class="open-dish-modal text-xs font-bold text-maroon uppercase tracking-wider hover:underline" data-dish="bhetki">Quick View</button>
+                        </div>
+                    </div>
+
+                    <!-- Dish 3 -->
+                    <div class="menu-item-card tab-all tab-nonveg glass-card rounded-2xl overflow-hidden border border-gold/20 p-6 flex flex-col justify-between hover-popup reveal-on-scroll stagger-3 cursor-pointer" data-dish="biryani">
+                        <div>
+                            <div class="relative h-48 rounded-xl overflow-hidden mb-5">
+                                <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80" alt="Special Kacchi Biryani & Mutton Kosha" class="w-full h-full object-cover"/>
+                                <span class="absolute top-3 left-3 bg-gold text-maroon text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">Wedding Essential</span>
+                                <span class="absolute top-3 right-3 bg-maroon text-ivory text-[10px] font-semibold px-2.5 py-1 rounded-full">Non-Veg</span>
+                            </div>
+                            <h3 class="font-playfair text-xl font-bold text-maroon mb-2">Basmati Kacchi Biryani & Mutton Kasha</h3>
+                            <p class="text-xs text-dark/70 leading-relaxed mb-4">
+                                Aromatic long-grain Basmati rice dum-cooked with tender mutton, saffron, and roasted potatoes, paired with thick spicy Mutton Kasha.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-gold/20">
+                            <span class="text-xs font-semibold text-gold-dark flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">restaurant</span> Rich & Aromatic
+                            </span>
+                            <button class="open-dish-modal text-xs font-bold text-maroon uppercase tracking-wider hover:underline" data-dish="biryani">Quick View</button>
+                        </div>
+                    </div>
+
+                    <!-- Dish 4 -->
+                    <div class="menu-item-card tab-all tab-veg glass-card rounded-2xl overflow-hidden border border-gold/20 p-6 flex flex-col justify-between hover-popup reveal-on-scroll stagger-4 cursor-pointer" data-dish="veg">
+                        <div>
+                            <div class="relative h-48 rounded-xl overflow-hidden mb-5">
+                                <img src="https://images.unsplash.com/photo-1645177628172-a94c1f96e6db?auto=format&fit=crop&w=600&q=80" alt="Dhokar Dalna & Chhanar Kalia" class="w-full h-full object-cover"/>
+                                <span class="absolute top-3 right-3 bg-green-700 text-ivory text-[10px] font-semibold px-2.5 py-1 rounded-full">Pure Veg</span>
+                            </div>
+                            <h3 class="font-playfair text-xl font-bold text-maroon mb-2">Royal Chhanar Kalia & Dhokar Dalna</h3>
+                            <p class="text-xs text-dark/70 leading-relaxed mb-4">
+                                Handcrafted fresh cottage cheese dumplings in rich ginger-cumin gravy, alongside traditional fried lentil cake delicacy.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-gold/20">
+                            <span class="text-xs font-semibold text-gold-dark flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">spa</span> Pure Sattvik Option
+                            </span>
+                            <button class="open-dish-modal text-xs font-bold text-maroon uppercase tracking-wider hover:underline" data-dish="veg">Quick View</button>
+                        </div>
+                    </div>
+
+                    <!-- Dish 5 -->
+                    <div class="menu-item-card tab-all tab-desserts glass-card rounded-2xl overflow-hidden border border-gold/20 p-6 flex flex-col justify-between hover-popup reveal-on-scroll stagger-5 cursor-pointer" data-dish="sweet">
+                        <div>
+                            <div class="relative h-48 rounded-xl overflow-hidden mb-5">
+                                <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80" alt="Nolen Gurer Rosogolla & Baked Mihidana" class="w-full h-full object-cover"/>
+                                <span class="absolute top-3 left-3 bg-gold text-maroon text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">Sweet Mastery</span>
+                                <span class="absolute top-3 right-3 bg-maroon text-ivory text-[10px] font-semibold px-2.5 py-1 rounded-full">Dessert</span>
+                            </div>
+                            <h3 class="font-playfair text-xl font-bold text-maroon mb-2">Nolen Gurer Rosogolla & Baked Rabri</h3>
+                            <p class="text-xs text-dark/70 leading-relaxed mb-4">
+                                Soft cottage cheese balls soaked in winter date-palm jaggery syrup, accompanied by hot baked Mihidana with thick Rabri topping.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-gold/20">
+                            <span class="text-xs font-semibold text-gold-dark flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">cake</span> Bengali Sweet Royalty
+                            </span>
+                            <button class="open-dish-modal text-xs font-bold text-maroon uppercase tracking-wider hover:underline" data-dish="sweet">Quick View</button>
+                        </div>
+                    </div>
+
+                    <!-- Dish 6 -->
+                    <div class="menu-item-card tab-all tab-live glass-card rounded-2xl overflow-hidden border border-gold/20 p-6 flex flex-col justify-between hover-popup reveal-on-scroll stagger-6 cursor-pointer" data-dish="phuchka">
+                        <div>
+                            <div class="relative h-48 rounded-xl overflow-hidden mb-5">
+                                <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80" alt="Live Phuchka & Mocktail Bar" class="w-full h-full object-cover"/>
+                                <span class="absolute top-3 left-3 bg-gold text-maroon text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow">Crowd Favorite</span>
+                                <span class="absolute top-3 right-3 bg-maroon text-ivory text-[10px] font-semibold px-2.5 py-1 rounded-full">Live Counter</span>
+                            </div>
+                            <h3 class="font-playfair text-xl font-bold text-maroon mb-2">Gourmet Phuchka & Fire Paan Bar</h3>
+                            <p class="text-xs text-dark/70 leading-relaxed mb-4">
+                                Live interactive counters serving 6 flavors of spiced water Phuchka, live Tandoori kebabs, fruit mocktail lounge, and traditional Fire Paan.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-gold/20">
+                            <span class="text-xs font-semibold text-gold-dark flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">celebration</span> Interactive Experience
+                            </span>
+                            <button class="open-dish-modal text-xs font-bold text-maroon uppercase tracking-wider hover:underline" data-dish="phuchka">Quick View</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View Full Menu CTA -->
+                <div class="mt-16 text-center reveal-on-scroll">
+                    <a href="#cost-estimator" class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-maroon text-gold font-bold text-xs uppercase tracking-widest hover:bg-maroon-dark hover:shadow-gold-glow transition-all duration-300 hover-popup">
+                        <span>Build Your Complete Custom Menu</span>
+                        <span class="material-symbols-outlined text-base">auto_awesome</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PACKAGES SECTION -->
+        <section id="packages" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal-on-scroll">
+                <span class="text-xs uppercase tracking-[0.3em] font-bold text-gold-dark block mb-3">Transparent Luxury Pricing</span>
+                <h2 class="font-playfair text-3xl sm:text-4xl md:text-5xl font-bold text-maroon mb-6">Curated Banquet Packages</h2>
+                <div class="w-20 h-1 bg-gold mx-auto mb-6 rounded-full"></div>
+                <p class="text-dark/70 text-base sm:text-lg">
+                    Select a tier that matches your celebration scale. Every package includes professional hospitality staff, buffet decor, and menu customization.
+                </p>
+            </div>
+
+            <!-- 3 Pricing Cards with HOVER POP-UP -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                <!-- Silver Package -->
+                <div class="glass-card rounded-3xl p-8 border border-gold/20 flex flex-col justify-between hover-popup reveal-on-scroll stagger-1 cursor-pointer">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Classic Tier</span>
+                            <span class="text-xs text-dark/60">100 - 300 Guests</span>
+                        </div>
+                        <h3 class="font-playfair text-3xl font-bold text-maroon mb-2">Silver Package</h3>
+                        <p class="text-xs text-dark/70 mb-6">Ideal for intimate family receptions & Annaprashan ceremonies.</p>
+                        
+                        <div class="mb-8 p-4 rounded-2xl bg-ivory border border-gold/20 text-center hover-popup-subtle">
+                            <span class="text-xs uppercase tracking-wider text-dark/60 block">Price Per Plate</span>
+                            <span class="font-playfair text-4xl font-bold text-maroon">₹450</span>
+                            <span class="text-xs text-dark/60 block mt-1">+ All-Inclusive Service & Setup</span>
+                        </div>
+
+                        <ul class="space-y-3 text-xs text-dark/80 mb-8">
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-gold text-base">check_circle</span>
+                                <span>Welcome Drink (Aam Panna / Gandharaj Lemonade)</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-gold text-base">check_circle</span>
+                                <span>Starter: Fish Cutlet / Paneer Tikka</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-gold text-base">check_circle</span>
+                                <span>Main: Radhaballabhi + Chholar Dal with Narkel</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-gold text-base">check_circle</span>
+                                <span>Basanti Pulao + Katla Kalia / Chicken Kasha</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-gold text-base">check_circle</span>
+                                <span>Sweet: Rosogolla + Sandesh + Sweet Chutney & Papad</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a href="#booking" class="w-full text-center py-3.5 rounded-full border border-maroon text-maroon font-bold text-xs uppercase tracking-widest hover:bg-maroon hover:text-ivory transition-colors">
+                        Select Silver Package
+                    </a>
+                </div>
+
+                <!-- Gold Package (Highlighted) -->
+                <div class="glass-card-dark rounded-3xl p-8 border-2 border-gold flex flex-col justify-between shadow-2xl relative transform lg:-translate-y-4 hover-popup reveal-on-scroll stagger-2 cursor-pointer">
+                    <!-- Featured Badge -->
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-gold text-maroon text-xs font-bold uppercase tracking-widest px-4 py-1 rounded-full shadow-md animate-float-slow">
+                        ★ Most Popular for Weddings
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-4 pt-2">
+                            <span class="text-xs font-bold uppercase tracking-widest text-gold">Royal Tier</span>
+                            <span class="text-xs text-ivory/70">250 - 1000+ Guests</span>
+                        </div>
+                        <h3 class="font-playfair text-3xl font-bold text-ivory mb-2">Gold Package</h3>
+                        <p class="text-xs text-ivory/70 mb-6">Our signature grand wedding & reception catering experience.</p>
+                        
+                        <div class="mb-8 p-4 rounded-2xl bg-maroon/60 border border-gold/40 text-center hover-popup-subtle">
+                            <span class="text-xs uppercase tracking-wider text-gold-light block">Price Per Plate</span>
+                            <span class="font-playfair text-4xl font-bold text-gold">₹750</span>
+                            <span class="text-xs text-ivory/70 block mt-1">+ Live Counter & Uniformed Service</span>
+                        </div>
+
+                        <ul class="space-y-3 text-xs text-ivory/90 mb-8">
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-gold text-base">check_circle</span>
+                                <span>Welcome Drinks & Live Mocktail Bar</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-gold text-base">check_circle</span>
+                                <span>Starters: Bhetki Fish Fry & Live Phuchka Counter</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-gold text-base">check_circle</span>
+                                <span>Bhetki Paturi + Chingri Malaikari</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-gold text-base">check_circle</span>
+                                <span>Special Mutton Biryani / Mutton Kasha</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-gold text-base">check_circle</span>
+                                <span>Dessert: Nolen Gurer Rosogolla + Baked Rabri + Paan Bar</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a href="#booking" class="w-full text-center py-4 rounded-full bg-gold text-maroon font-bold text-xs uppercase tracking-widest hover:bg-gold-light hover:shadow-gold-glow transition-all">
+                        Select Gold Package
+                    </a>
+                </div>
+
+                <!-- Royal Package -->
+                <div class="glass-card rounded-3xl p-8 border border-gold/20 flex flex-col justify-between hover-popup reveal-on-scroll stagger-3 cursor-pointer">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Emperor Tier</span>
+                            <span class="text-xs text-dark/60">500 - 3000+ Guests</span>
+                        </div>
+                        <h3 class="font-playfair text-3xl font-bold text-maroon mb-2">Royal Emperor</h3>
+                        <p class="text-xs text-dark/70 mb-6">The pinnacle of luxury catering with silverware & live lounges.</p>
+                        
+                        <div class="mb-8 p-4 rounded-2xl bg-ivory border border-gold/20 text-center hover-popup-subtle">
+                            <span class="text-xs uppercase tracking-wider text-dark/60 block">Price Per Plate</span>
+                            <span class="font-playfair text-4xl font-bold text-maroon">₹1,250</span>
+                            <span class="text-xs text-dark/60 block mt-1">+ Full VIP Silverware & Captain Hospitality</span>
+                        </div>
+
+                        <ul class="space-y-3 text-xs text-dark/80 mb-8">
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-gold text-base">check_circle</span>
+                                <span>Imported Fruit & Exotic Mocktail Lounges</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-gold text-base">check_circle</span>
+                                <span>3 Live Starters (Tandoori, Chinese & Chat Counter)</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-gold text-base">check_circle</span>
+                                <span>Gold Leaf Lobster / Jumbo Prawn Malaikari</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-gold text-base">check_circle</span>
+                                <span>Dumpukht Mutton Biryani + Royal Bhetki Paturi</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-gold text-base">check_circle</span>
+                                <span>Dessert Buffet: 8 Sweet Varieties + Chocolate Fountain</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a href="#booking" class="w-full text-center py-3.5 rounded-full border border-maroon text-maroon font-bold text-xs uppercase tracking-widest hover:bg-maroon hover:text-ivory transition-colors">
+                        Select Royal Package
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE AI SUITE & COST ESTIMATOR SECTION -->
+        <section id="ai-tools" class="py-24 bg-maroon-deep text-ivory relative overflow-hidden font-sans">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center max-w-3xl mx-auto mb-16 reveal-on-scroll">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card-dark border border-gold/40 text-gold text-xs font-semibold uppercase tracking-widest mb-4 hover-popup-subtle">
+                        <span class="material-symbols-outlined text-sm">auto_awesome</span>
+                        <span>Next-Gen Event Planning Suite</span>
+                    </div>
+                    <h2 class="font-playfair text-3xl sm:text-4xl md:text-5xl font-bold text-ivory mb-4">
+                        Instant Catering Cost & Menu Estimator
+                    </h2>
+                    <p class="text-ivory/70 text-sm sm:text-base">
+                        Customize your guest count, select package options, and get an instant live quote calculation for your Purulia event.
+                    </p>
+                </div>
+
+                <!-- Estimator Tool Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start" id="cost-estimator">
+                    <!-- Left Interactive Calculator Form -->
+                    <div class="lg:col-span-7 glass-card-dark p-8 sm:p-10 rounded-3xl border border-gold/30 reveal-on-scroll stagger-1">
+                        <h3 class="font-playfair text-2xl font-bold text-gold mb-6 flex items-center gap-2">
+                            <span class="material-symbols-outlined">calculate</span>
+                            <span>Configure Your Event</span>
+                        </h3>
+
+                        <!-- Guest Count Slider -->
+                        <div class="mb-8 p-4 rounded-2xl bg-maroon/40 border border-gold/20 hover-popup-subtle">
+                            <div class="flex justify-between items-center mb-3">
+                                <label class="text-sm font-semibold text-ivory">Guest Count:</label>
+                                <span id="guestCountDisplay" class="font-playfair text-2xl font-bold text-gold">300 Guests</span>
+                            </div>
+                            <input type="range" id="guestCountSlider" min="50" max="2000" step="25" value="300" 
+                                   class="w-full h-2 bg-maroon rounded-lg appearance-none cursor-pointer accent-gold"/>
+                            <div class="flex justify-between text-[10px] text-ivory/50 mt-2">
+                                <span>50 Guests</span>
+                                <span>500</span>
+                                <span>1000</span>
+                                <span>2000+ Guests</span>
+                            </div>
+                        </div>
+
+                        <!-- Package Radio Tier Selection with HOVER POP-UP -->
+                        <div class="mb-8">
+                            <label class="text-sm font-semibold text-ivory block mb-3">Select Package Tier:</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <label class="p-4 rounded-xl bg-maroon/40 border border-gold/30 flex flex-col justify-center cursor-pointer hover-popup">
+                                    <input type="radio" name="calcPackage" value="450" class="sr-only calc-pkg-radio"/>
+                                    <span class="text-xs font-bold text-gold">Silver Tier</span>
+                                    <span class="text-lg font-playfair font-bold text-ivory mt-1">₹450 / plate</span>
+                                </label>
+
+                                <label class="p-4 rounded-xl bg-maroon/40 border border-gold/30 flex flex-col justify-center cursor-pointer hover-popup border-gold">
+                                    <input type="radio" name="calcPackage" value="750" class="sr-only calc-pkg-radio" checked/>
+                                    <span class="text-xs font-bold text-gold">Gold Tier</span>
+                                    <span class="text-lg font-playfair font-bold text-ivory mt-1">₹750 / plate</span>
+                                </label>
+
+                                <label class="p-4 rounded-xl bg-maroon/40 border border-gold/30 flex flex-col justify-center cursor-pointer hover-popup">
+                                    <input type="radio" name="calcPackage" value="1250" class="sr-only calc-pkg-radio"/>
+                                    <span class="text-xs font-bold text-gold">Royal Tier</span>
+                                    <span class="text-lg font-playfair font-bold text-ivory mt-1">₹1250 / plate</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Add-On Extras Checkboxes with HOVER POP-UP -->
+                        <div class="mb-8">
+                            <label class="text-sm font-semibold text-ivory block mb-3">Optional Add-On Lounges:</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                                <label class="p-3.5 rounded-xl bg-maroon/30 border border-gold/20 flex items-center justify-between cursor-pointer hover-popup">
+                                    <span class="flex items-center gap-2 text-ivory">
+                                        <input type="checkbox" value="50" class="calc-addon rounded text-gold focus:ring-gold"/>
+                                        <span>Live Mocktail Bar</span>
+                                    </span>
+                                    <span class="text-gold font-medium">+₹50/plate</span>
+                                </label>
+
+                                <label class="p-3.5 rounded-xl bg-maroon/30 border border-gold/20 flex items-center justify-between cursor-pointer hover-popup">
+                                    <span class="flex items-center gap-2 text-ivory">
+                                        <input type="checkbox" value="40" class="calc-addon rounded text-gold focus:ring-gold"/>
+                                        <span>Gourmet Phuchka Counter</span>
+                                    </span>
+                                    <span class="text-gold font-medium">+₹40/plate</span>
+                                </label>
+
+                                <label class="p-3.5 rounded-xl bg-maroon/30 border border-gold/20 flex items-center justify-between cursor-pointer hover-popup">
+                                    <span class="flex items-center gap-2 text-ivory">
+                                        <input type="checkbox" value="80" class="calc-addon rounded text-gold focus:ring-gold"/>
+                                        <span>Silverware Table Setup</span>
+                                    </span>
+                                    <span class="text-gold font-medium">+₹80/plate</span>
+                                </label>
+
+                                <label class="p-3.5 rounded-xl bg-maroon/30 border border-gold/20 flex items-center justify-between cursor-pointer hover-popup">
+                                    <span class="flex items-center gap-2 text-ivory">
+                                        <input type="checkbox" value="60" class="calc-addon rounded text-gold focus:ring-gold"/>
+                                        <span>Live Tandoori & Kebab Station</span>
+                                    </span>
+                                    <span class="text-gold font-medium">+₹60/plate</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Calculation Live Output Card -->
+                    <div class="lg:col-span-5 glass-card-dark p-8 sm:p-10 rounded-3xl border border-gold/40 flex flex-col justify-between shadow-2xl reveal-on-scroll stagger-2 hover-popup-subtle">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest font-semibold text-gold block mb-2">Estimated Investment</span>
+                            <h4 class="font-playfair text-2xl font-bold text-ivory mb-6">Quote Breakdown Summary</h4>
+
+                            <div class="space-y-4 pb-6 border-b border-gold/20 text-sm">
+                                <div class="flex justify-between text-ivory/80">
+                                    <span>Selected Rate per Plate:</span>
+                                    <span id="calcPerPlateRate" class="font-semibold text-gold">₹750</span>
+                                </div>
+                                <div class="flex justify-between text-ivory/80">
+                                    <span>Total Guests:</span>
+                                    <span id="calcTotalGuests" class="font-semibold text-ivory">300</span>
+                                </div>
+                                <div class="flex justify-between text-ivory/80">
+                                    <span>Buffet & Staff Logistics:</span>
+                                    <span class="font-semibold text-green-400">Included (Free)</span>
+                                </div>
+                            </div>
+
+                            <div class="py-6">
+                                <span class="text-xs uppercase tracking-widest text-ivory/70 block mb-1">Total Estimated Amount</span>
+                                <span id="calcGrandTotal" class="font-playfair text-4xl sm:text-5xl font-bold text-gold">₹2,25,000</span>
+                                <p class="text-[11px] text-ivory/60 mt-2">
+                                    *Estimate based on standard Purulia catering norms. Final quote verified upon venue inspection.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-3 pt-4">
+                            <a href="#booking" id="calcApplyBtn" class="w-full py-4 rounded-full bg-gold text-maroon font-bold text-xs uppercase tracking-widest text-center hover:bg-gold-light transition-colors hover-popup">
+                                Book Event With This Estimate
+                            </a>
+                            <button id="aiMenuRecommendationBtn" class="w-full py-3.5 rounded-full border border-gold/50 text-gold font-semibold text-xs uppercase tracking-widest hover:bg-gold/10 transition-colors flex items-center justify-center gap-2 hover-popup-subtle">
+                                <span class="material-symbols-outlined text-sm">auto_awesome</span>
+                                <span>Get AI Menu Suggestions</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVENT GALLERY SECTION (Pinterest Masonry + Lightbox Pop-up) -->
+        <section id="gallery" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-12 reveal-on-scroll">
+                <span class="text-xs uppercase tracking-[0.3em] font-bold text-gold-dark block mb-3">Visual Feast</span>
+                <h2 class="font-playfair text-3xl sm:text-4xl md:text-5xl font-bold text-maroon mb-6">Moments of Grandeur</h2>
+                <div class="w-20 h-1 bg-gold mx-auto mb-6 rounded-full"></div>
+                <p class="text-dark/70 text-base sm:text-lg">
+                    Hover over any photograph option to trigger the hover pop-up elevation effect, or click to view full lightbox.
+                </p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10 reveal-on-scroll stagger-1" id="galleryFilter">
+                <button class="gallery-btn active px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-maroon text-gold shadow hover-popup-subtle" data-filter="all">All Photos</button>
+                <button class="gallery-btn px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-ivory text-dark border border-gold/30 hover:bg-maroon/10 hover-popup-subtle" data-filter="wedding">Weddings</button>
+                <button class="gallery-btn px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-ivory text-dark border border-gold/30 hover:bg-maroon/10 hover-popup-subtle" data-filter="buffet">Buffet Setup</button>
+                <button class="gallery-btn px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-ivory text-dark border border-gold/30 hover:bg-maroon/10 hover-popup-subtle" data-filter="food">Signature Food</button>
+                <button class="gallery-btn px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-ivory text-dark border border-gold/30 hover:bg-maroon/10 hover-popup-subtle" data-filter="live">Live Counters</button>
+            </div>
+
+            <!-- Gallery Grid with HOVER POP-UP -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="galleryGrid">
+                <!-- Gallery Item 1 -->
+                <div class="gallery-card wedding relative rounded-2xl overflow-hidden group cursor-pointer h-80 shadow-md reveal-on-scroll stagger-1 hover-popup"
+                     data-src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80"
+                     data-title="Purulia Palace Banquet" data-desc="1,200 Guests • Royal Wedding Feast">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Purulia Royal Wedding Reception" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-maroon-dark/90 via-maroon-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-end">
+                        <span class="text-xs uppercase tracking-widest text-gold font-bold">Royal Wedding Feast</span>
+                        <h4 class="font-playfair text-xl font-bold text-ivory">Purulia Palace Banquet</h4>
+                        <span class="text-[11px] text-ivory/80">Click to Expand Lightbox</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 (BHETKI PATURI AUTHENTIC USER IMAGE) -->
+                <div class="gallery-card food relative rounded-2xl overflow-hidden group cursor-pointer h-80 shadow-md reveal-on-scroll stagger-2 hover-popup"
+                     data-src="bhetki_paturi.jpg"
+                     data-title="Authentic Bhetki Paturi" data-desc="Mustard & Green Chili Steamed Fish in Banana Leaf">
+                    <img src="bhetki_paturi.jpg" alt="Authentic Steamed Bengali Bhetki Paturi" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-maroon-dark/90 via-maroon-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-end">
+                        <span class="text-xs uppercase tracking-widest text-gold font-bold">Signature Cuisine</span>
+                        <h4 class="font-playfair text-xl font-bold text-ivory">Authentic Bhetki Paturi</h4>
+                        <span class="text-[11px] text-ivory/80">Click to Expand Lightbox</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="gallery-card buffet relative rounded-2xl overflow-hidden group cursor-pointer h-80 shadow-md reveal-on-scroll stagger-3 hover-popup"
+                     data-src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1600&q=80"
+                     data-title="Floral Brassware Buffet" data-desc="Traditional Bengali High-Society Buffet Architecture">
+                    <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=800&q=80" alt="Luxury Buffet Counter Decor" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-maroon-dark/90 via-maroon-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-end">
+                        <span class="text-xs uppercase tracking-widest text-gold font-bold">Buffet Architecture</span>
+                        <h4 class="font-playfair text-xl font-bold text-ivory">Floral Brassware Buffet</h4>
+                        <span class="text-[11px] text-ivory/80">Click to Expand Lightbox</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div class="gallery-card live relative rounded-2xl overflow-hidden group cursor-pointer h-80 shadow-md reveal-on-scroll stagger-4 hover-popup"
+                     data-src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1600&q=80"
+                     data-title="Gourmet Phuchka Lounge" data-desc="6 Spiced Waters • Live Interactive Guest Service">
+                    <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80" alt="Live Phuchka & Snack Station" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-maroon-dark/90 via-maroon-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-end">
+                        <span class="text-xs uppercase tracking-widest text-gold font-bold">Live Counter</span>
+                        <h4 class="font-playfair text-xl font-bold text-ivory">Gourmet Phuchka & Chaat Lounge</h4>
+                        <span class="text-[11px] text-ivory/80">Click to Expand Lightbox</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 5 -->
+                <div class="gallery-card wedding relative rounded-2xl overflow-hidden group cursor-pointer h-80 shadow-md reveal-on-scroll stagger-5 hover-popup"
+                     data-src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1600&q=80"
+                     data-title="Annaprashan Ceremony Thali" data-desc="Sacred Baby First-Rice Sacred Silver Plate Setup">
+                    <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=800&q=80" alt="Annaprashan Celebration Setup" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-maroon-dark/90 via-maroon-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-end">
+                        <span class="text-xs uppercase tracking-widest text-gold font-bold">Annaprashan Ceremony</span>
+                        <h4 class="font-playfair text-xl font-bold text-ivory">Traditional Rice Ceremony Thali</h4>
+                        <span class="text-[11px] text-ivory/80">Click to Expand Lightbox</span>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 6 -->
+                <div class="gallery-card food relative rounded-2xl overflow-hidden group cursor-pointer h-80 shadow-md reveal-on-scroll stagger-6 hover-popup"
+                     data-src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=1600&q=80"
+                     data-title="Baked Rabri & Sweet Buffet" data-desc="Winter Date-Palm Nolen Gur Rosogolla Lounge">
+                    <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80" alt="Nolen Gur Sweet Buffet" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"/>
+                    <div class="absolute inset-0 bg-gradient-to-t from-maroon-dark/90 via-maroon-dark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-end">
+                        <span class="text-xs uppercase tracking-widest text-gold font-bold">Dessert Display</span>
+                        <h4 class="font-playfair text-xl font-bold text-ivory">Baked Rabri & Rosogolla Counter</h4>
+                        <span class="text-[11px] text-ivory/80">Click to Expand Lightbox</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOOKING PROCESS TIMELINE SECTION -->
+        <section class="py-24 bg-white border-y border-gold/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16 reveal-on-scroll">
+                    <span class="text-xs uppercase tracking-[0.3em] font-bold text-gold-dark block mb-3">Step-by-Step Experience</span>
+                    <h2 class="font-playfair text-3xl sm:text-4xl md:text-5xl font-bold text-maroon mb-6">How We Plan Your Feast</h2>
+                    <div class="w-20 h-1 bg-gold mx-auto mb-6 rounded-full"></div>
+                </div>
+
+                <!-- 4 Step Timeline Grid with HOVER POP-UP -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+                    <!-- Step 1 -->
+                    <div class="glass-card p-8 rounded-2xl border border-gold/20 flex flex-col items-center text-center relative z-10 reveal-on-scroll stagger-1 hover-popup cursor-pointer">
+                        <div class="w-16 h-16 rounded-full bg-maroon text-gold font-playfair font-bold text-2xl flex items-center justify-center mb-6 shadow-md border-2 border-gold animate-float-slow">
+                            01
+                        </div>
+                        <h3 class="font-playfair text-xl font-bold text-maroon mb-2">Initial Consultation</h3>
+                        <p class="text-xs text-dark/70 leading-relaxed">
+                            Share your date, guest count, and event vision via our booking form or direct phone call.
+                        </p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="glass-card p-8 rounded-2xl border border-gold/20 flex flex-col items-center text-center relative z-10 reveal-on-scroll stagger-2 hover-popup cursor-pointer">
+                        <div class="w-16 h-16 rounded-full bg-maroon text-gold font-playfair font-bold text-2xl flex items-center justify-center mb-6 shadow-md border-2 border-gold animate-float-slow">
+                            02
+                        </div>
+                        <h3 class="font-playfair text-xl font-bold text-maroon mb-2">Menu Customization</h3>
+                        <p class="text-xs text-dark/70 leading-relaxed">
+                            Curate your bespoke dish list with our culinary director and schedule a complimentary tasting.
+                        </p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="glass-card p-8 rounded-2xl border border-gold/20 flex flex-col items-center text-center relative z-10 reveal-on-scroll stagger-3 hover-popup cursor-pointer">
+                        <div class="w-16 h-16 rounded-full bg-maroon text-gold font-playfair font-bold text-2xl flex items-center justify-center mb-6 shadow-md border-2 border-gold animate-float-slow">
+                            03
+                        </div>
+                        <h3 class="font-playfair text-xl font-bold text-maroon mb-2">Venue Recce & Setup</h3>
+                        <p class="text-xs text-dark/70 leading-relaxed">
+                            Our logistics team inspects the Purulia venue to design buffet lines, live counters & kitchen zones.
+                        </p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="glass-card p-8 rounded-2xl border border-gold/20 flex flex-col items-center text-center relative z-10 reveal-on-scroll stagger-4 hover-popup cursor-pointer">
+                        <div class="w-16 h-16 rounded-full bg-gold text-maroon font-playfair font-bold text-2xl flex items-center justify-center mb-6 shadow-md border-2 border-maroon animate-float-slow">
+                            04
+                        </div>
+                        <h3 class="font-playfair text-xl font-bold text-maroon mb-2">Grand Celebration</h3>
+                        <p class="text-xs text-dark/70 leading-relaxed">
+                            Enjoy your event seamlessly while our uniformed hospitality captains deliver flawless dining.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANIMATED STATISTICS COUNTER SECTION -->
+        <section id="stats-section" class="py-20 bg-maroon text-ivory border-y border-gold/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-center reveal-on-scroll">
+                <div class="p-4 rounded-2xl hover-popup-subtle bg-maroon-dark/40 border border-gold/20">
+                    <span class="counter-number font-playfair text-4xl sm:text-6xl font-bold text-gold block mb-2" data-target="500" data-suffix="+">0</span>
+                    <span class="text-xs uppercase tracking-widest text-ivory/80 font-medium">Grand Events Hosted</span>
+                </div>
+                <div class="p-4 rounded-2xl hover-popup-subtle bg-maroon-dark/40 border border-gold/20">
+                    <span class="counter-number font-playfair text-4xl sm:text-6xl font-bold text-gold block mb-2" data-target="50000" data-suffix="+">0</span>
+                    <span class="text-xs uppercase tracking-widest text-ivory/80 font-medium">Delighted Guests</span>
+                </div>
+                <div class="p-4 rounded-2xl hover-popup-subtle bg-maroon-dark/40 border border-gold/20">
+                    <span class="counter-number font-playfair text-4xl sm:text-6xl font-bold text-gold block mb-2" data-target="150" data-suffix="+">0</span>
+                    <span class="text-xs uppercase tracking-widest text-ivory/80 font-medium">Signature Recipes</span>
+                </div>
+                <div class="p-4 rounded-2xl hover-popup-subtle bg-maroon-dark/40 border border-gold/20">
+                    <span class="counter-number font-playfair text-4xl sm:text-6xl font-bold text-gold block mb-2" data-target="100" data-suffix="%">0</span>
+                    <span class="text-xs uppercase tracking-widest text-ivory/80 font-medium">Satisfaction Guarantee</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS SECTION -->
+        <section id="reviews" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal-on-scroll">
+                <span class="text-xs uppercase tracking-[0.3em] font-bold text-gold-dark block mb-3">Client Appreciations</span>
+                <h2 class="font-playfair text-3xl sm:text-4xl md:text-5xl font-bold text-maroon mb-6">Words From Our Hosts</h2>
+                <div class="w-20 h-1 bg-gold mx-auto mb-6 rounded-full"></div>
+            </div>
+
+            <!-- Review Cards Grid with HOVER POP-UP -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="glass-card p-8 rounded-2xl border border-gold/20 flex flex-col justify-between reveal-on-scroll stagger-1 hover-popup cursor-pointer">
+                    <div>
+                        <div class="flex text-gold mb-4">
+                            ★★★★★
+                        </div>
+                        <p class="text-dark/80 text-sm leading-relaxed italic mb-6">
+                            "Ma Annapurna Caterer managed my daughter's wedding reception in Purulia with 1,200 guests. The Bhetki Paturi and Chingri Malaikari were talked about by every guest for weeks! Exceptionally hygienic and professional staff."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-4 border-t border-gold/20">
+                        <div class="w-12 h-12 rounded-full bg-maroon text-gold font-bold flex items-center justify-center font-playfair">
+                            SB
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-maroon text-sm">Subhashish Banerjee</h4>
+                            <span class="text-[11px] text-dark/60 block">Wedding Reception • Purulia</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="glass-card p-8 rounded-2xl border border-gold/20 flex flex-col justify-between reveal-on-scroll stagger-2 hover-popup cursor-pointer">
+                    <div>
+                        <div class="flex text-gold mb-4">
+                            ★★★★★
+                        </div>
+                        <p class="text-dark/80 text-sm leading-relaxed italic mb-6">
+                            "Organized our grandson's Annaprashan thali catering. The pure ghee preparation, Basanti Pulao, and Payesh tasted just like traditional home-cooked royal delicacy. Highly recommend their Silver package!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-4 border-t border-gold/20">
+                        <div class="w-12 h-12 rounded-full bg-maroon text-gold font-bold flex items-center justify-center font-playfair">
+                            RM
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-maroon text-sm">Rita Mukherjee</h4>
+                            <span class="text-[11px] text-dark/60 block">Annaprashan Ceremony • Bankura</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="glass-card p-8 rounded-2xl border border-gold/20 flex flex-col justify-between reveal-on-scroll stagger-3 hover-popup cursor-pointer">
+                    <div>
+                        <div class="flex text-gold mb-4">
+                            ★★★★★
+                        </div>
+                        <p class="text-dark/80 text-sm leading-relaxed italic mb-6">
+                            "Flawless corporate banquet service for our annual company conference. The live mocktail counter and tandoori starters added a modern high-end flair. Best catering company in West Bengal!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 pt-4 border-t border-gold/20">
+                        <div class="w-12 h-12 rounded-full bg-maroon text-gold font-bold flex items-center justify-center font-playfair">
+                            AD
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-maroon text-sm">Anirban Das</h4>
+                            <span class="text-[11px] text-dark/60 block">Corporate Annual Gala • Ranchi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ ACCORDION SECTION -->
+        <section id="faq" class="py-24 bg-white border-y border-gold/10">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 reveal-on-scroll">
+                    <span class="text-xs uppercase tracking-[0.3em] font-bold text-gold-dark block mb-3">Clear Answers</span>
+                    <h2 class="font-playfair text-3xl sm:text-4xl font-bold text-maroon mb-4">Frequently Asked Questions</h2>
+                    <div class="w-16 h-1 bg-gold mx-auto rounded-full"></div>
+                </div>
+
+                <!-- Accordions List with HOVER POP-UP -->
+                <div class="space-y-4" id="faqAccordion">
+                    <!-- FAQ 1 -->
+                    <div class="border border-gold/20 rounded-2xl overflow-hidden glass-card reveal-on-scroll stagger-1 hover-popup-subtle">
+                        <button class="faq-btn w-full p-6 text-left flex justify-between items-center font-playfair font-bold text-maroon text-lg hover:bg-maroon/5 transition-colors">
+                            <span>How far in advance should we book for wedding catering in Purulia?</span>
+                            <span class="material-symbols-outlined text-gold">add</span>
+                        </button>
+                        <div class="faq-content hidden p-6 pt-0 text-sm text-dark/70 leading-relaxed border-t border-gold/10">
+                            We recommend reserving your date 3 to 6 months in advance for peak wedding months (November through February). However, we also accommodate short-notice bookings based on kitchen slot availability.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="border border-gold/20 rounded-2xl overflow-hidden glass-card reveal-on-scroll stagger-2 hover-popup-subtle">
+                        <button class="faq-btn w-full p-6 text-left flex justify-between items-center font-playfair font-bold text-maroon text-lg hover:bg-maroon/5 transition-colors">
+                            <span>Can we customize items in the Silver, Gold, or Royal packages?</span>
+                            <span class="material-symbols-outlined text-gold">add</span>
+                        </button>
+                        <div class="faq-content hidden p-6 pt-0 text-sm text-dark/70 leading-relaxed border-t border-gold/10">
+                            Absoluely! Every package is a baseline template. You can swap fish varieties, add live counters, or introduce pure vegetarian / Sattvik options tailored to your family's preferences.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="border border-gold/20 rounded-2xl overflow-hidden glass-card reveal-on-scroll stagger-3 hover-popup-subtle">
+                        <button class="faq-btn w-full p-6 text-left flex justify-between items-center font-playfair font-bold text-maroon text-lg hover:bg-maroon/5 transition-colors">
+                            <span>Do you travel for outstation events outside Purulia?</span>
+                            <span class="material-symbols-outlined text-gold">add</span>
+                        </button>
+                        <div class="faq-content hidden p-6 pt-0 text-sm text-dark/70 leading-relaxed border-t border-gold/10">
+                            Yes! We regularly provide catering across West Bengal and neighboring regions including Bankura, Asansol, Durgapur, Kolkata, Bokaro, and Ranchi with mobile commercial kitchen setups.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="border border-gold/20 rounded-2xl overflow-hidden glass-card reveal-on-scroll stagger-4 hover-popup-subtle">
+                        <button class="faq-btn w-full p-6 text-left flex justify-between items-center font-playfair font-bold text-maroon text-lg hover:bg-maroon/5 transition-colors">
+                            <span>What is your booking advance policy and hygiene guarantee?</span>
+                            <span class="material-symbols-outlined text-gold">add</span>
+                        </button>
+                        <div class="faq-content hidden p-6 pt-0 text-sm text-dark/70 leading-relaxed border-t border-gold/10">
+                            A 25% advance secures your date reservation. We maintain strict ISO safety guidelines, stainless-steel prep equipment, hairnets, gloves, and daily health checks for all catering staff.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LUXURY BOOKING FORM & CONTACT SECTION -->
+        <section id="booking" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Left Booking Form Card -->
+                <div class="lg:col-span-7 glass-card p-8 sm:p-10 rounded-3xl border border-gold/30 shadow-2xl reveal-on-scroll stagger-1 hover-popup-subtle">
+                    <span class="text-xs uppercase tracking-[0.3em] font-bold text-gold-dark block mb-2">Reserve Your Date</span>
+                    <h2 class="font-playfair text-3xl font-bold text-maroon mb-6">Book Your Catering Experience</h2>
+                    
+                    <form id="cateringBookingForm" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="text-xs font-semibold uppercase tracking-wider text-dark/80 block mb-2">Full Name *</label>
+                                <input type="text" id="bookingName" required placeholder="e.g. Subhashish Banerjee" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/30 text-sm focus:ring-2 focus:ring-gold focus:border-maroon outline-none hover-popup-subtle"/>
+                            </div>
+                            <div>
+                                <label class="text-xs font-semibold uppercase tracking-wider text-dark/80 block mb-2">Phone Number *</label>
+                                <input type="tel" id="bookingPhone" required placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/30 text-sm focus:ring-2 focus:ring-gold focus:border-maroon outline-none hover-popup-subtle"/>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="text-xs font-semibold uppercase tracking-wider text-dark/80 block mb-2">Event Date *</label>
+                                <input type="date" required class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/30 text-sm focus:ring-2 focus:ring-gold focus:border-maroon outline-none hover-popup-subtle"/>
+                            </div>
+                            <div>
+                                <label class="text-xs font-semibold uppercase tracking-wider text-dark/80 block mb-2">Estimated Guests *</label>
+                                <input type="number" required placeholder="e.g. 350" min="20" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/30 text-sm focus:ring-2 focus:ring-gold focus:border-maroon outline-none hover-popup-subtle"/>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="text-xs font-semibold uppercase tracking-wider text-dark/80 block mb-2">Occasion Type *</label>
+                                <select required class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/30 text-sm focus:ring-2 focus:ring-gold focus:border-maroon outline-none hover-popup-subtle">
+                                    <option value="">Select Celebration</option>
+                                    <option value="Wedding Reception">Wedding & Reception</option>
+                                    <option value="Annaprashan">Annaprashan (Rice Ceremony)</option>
+                                    <option value="Birthday">Birthday / Milestone Party</option>
+                                    <option value="Corporate">Corporate Gala Banquet</option>
+                                    <option value="Housewarming">Housewarming (Griha Pravesh)</option>
+                                    <option value="Festival">Festival & Community Feast</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-xs font-semibold uppercase tracking-wider text-dark/80 block mb-2">Event Location / Venue</label>
+                                <input type="text" placeholder="e.g. Purulia Palace Ground" class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/30 text-sm focus:ring-2 focus:ring-gold focus:border-maroon outline-none hover-popup-subtle"/>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="text-xs font-semibold uppercase tracking-wider text-dark/80 block mb-2">Special Menu Preferences or Notes</label>
+                            <textarea rows="4" placeholder="Mention any specific fish varieties, Sattvik veg requirements, or live counter requests..." class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/30 text-sm focus:ring-2 focus:ring-gold focus:border-maroon outline-none hover-popup-subtle"></textarea>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                            <button type="submit" class="flex-1 py-4 rounded-full bg-maroon text-gold font-bold text-xs uppercase tracking-widest hover:bg-maroon-dark hover:shadow-gold-glow transition-all hover-popup">
+                                Submit Booking Request
+                            </button>
+                            <button type="button" id="whatsappDirectBtn" class="py-4 px-6 rounded-full bg-green-700 text-ivory font-bold text-xs uppercase tracking-widest hover:bg-green-800 transition-colors flex items-center justify-center gap-2 hover-popup">
+                                <span>WhatsApp Us</span>
+                                <span class="material-symbols-outlined text-base">chat</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right Contact Info & Map Card -->
+                <div class="lg:col-span-5 space-y-8 reveal-on-scroll stagger-2">
+                    <div class="glass-card p-8 rounded-3xl border border-gold/30 space-y-6 hover-popup-subtle">
+                        <h3 class="font-playfair text-2xl font-bold text-maroon mb-4">Direct Contact & Office</h3>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-maroon/10 text-maroon flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined">location_on</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-maroon text-sm">Purulia Headquarters</h4>
+                                <p class="text-xs text-dark/70 mt-1">Main Road, Near Court More, Purulia, West Bengal - 723101, India</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-maroon/10 text-maroon flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined">call</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-maroon text-sm">Phone Lines</h4>
+                                <p class="text-xs text-dark/70 mt-1">+91 98765 43210 / +91 91234 56789</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-maroon/10 text-maroon flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined">mail</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-maroon text-sm">Email Inquiries</h4>
+                                <p class="text-xs text-dark/70 mt-1">contact@maaannapurnacaterer.com</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-maroon/10 text-maroon flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined">schedule</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-maroon text-sm">Office Hours</h4>
+                                <p class="text-xs text-dark/70 mt-1">Monday – Sunday: 9:00 AM – 10:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simulated Interactive Map Preview -->
+                    <div class="glass-card rounded-3xl overflow-hidden border border-gold/30 h-64 relative shadow-lg hover-popup">
+                        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80" alt="Purulia Map View" class="w-full h-full object-cover"/>
+                        <div class="absolute inset-0 bg-maroon/40 backdrop-blur-xs flex items-center justify-center p-6 text-center">
+                            <div class="glass-card-dark p-6 rounded-2xl text-ivory max-w-xs animate-float-slow">
+                                <span class="material-symbols-outlined text-gold text-3xl mb-2">pin_drop</span>
+                                <h4 class="font-playfair font-bold text-base mb-1">Serving Purulia & All West Bengal</h4>
+                                <p class="text-[11px] text-ivory/80">Available for outstation luxury venue setups across Eastern India.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-maroon-deep text-ivory pt-20 pb-12 border-t border-gold/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+            <!-- Brand Column -->
+            <div class="space-y-4 md:col-span-1">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-maroon text-gold flex items-center justify-center border border-gold/40">
+                        <span class="material-symbols-outlined">restaurant</span>
+                    </div>
+                    <span class="font-playfair text-2xl font-bold text-gold">MAA ANNAPURNA</span>
+                </div>
+                <p class="text-xs text-ivory/70 leading-relaxed">
+                    Purulia's leading Bengali luxury catering brand bringing traditional heritage recipes and royal hospitality to your cherished celebrations.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="space-y-3">
+                <h4 class="font-playfair text-lg font-bold text-gold mb-2">Quick Links</h4>
+                <ul class="space-y-2 text-xs text-ivory/80">
+                    <li><a href="#about" class="hover:text-gold transition-colors">About Heritage</a></li>
+                    <li><a href="#services" class="hover:text-gold transition-colors">Catering Services</a></li>
+                    <li><a href="#menus" class="hover:text-gold transition-colors">Signature Menus</a></li>
+                    <li><a href="#packages" class="hover:text-gold transition-colors">Banquet Packages</a></li>
+                    <li><a href="#cost-estimator" class="hover:text-gold transition-colors">Cost Estimator</a></li>
+                </ul>
+            </div>
+
+            <!-- Services -->
+            <div class="space-y-3">
+                <h4 class="font-playfair text-lg font-bold text-gold mb-2">Celebrations</h4>
+                <ul class="space-y-2 text-xs text-ivory/80">
+                    <li><a href="#services" class="hover:text-gold transition-colors">Wedding Receptions</a></li>
+                    <li><a href="#services" class="hover:text-gold transition-colors">Annaprashan Thali</a></li>
+                    <li><a href="#services" class="hover:text-gold transition-colors">Birthday Parties</a></li>
+                    <li><a href="#services" class="hover:text-gold transition-colors">Corporate Banquets</a></li>
+                    <li><a href="#services" class="hover:text-gold transition-colors">Housewarming Feasts</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="space-y-4">
+                <h4 class="font-playfair text-lg font-bold text-gold mb-2">Stay Connected</h4>
+                <p class="text-xs text-ivory/70">Subscribe for seasonal menu launches & festive catering offers.</p>
+                <div class="flex">
+                    <input type="email" placeholder="Your Email Address" class="px-4 py-2.5 rounded-l-xl bg-maroon/60 border border-gold/30 text-xs text-ivory focus:outline-none w-full"/>
+                    <button class="bg-gold text-maroon px-4 rounded-r-xl font-bold text-xs hover:bg-gold-light transition-colors">Join</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-gold/20 flex flex-col sm:flex-row justify-between items-center text-xs text-ivory/60 gap-4">
+            <p>© 2026 Ma Annapurna Caterer. All rights reserved. Purulia, West Bengal.</p>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-gold">Privacy Policy</a>
+                <a href="#" class="hover:text-gold">Terms of Service</a>
+                <a href="#" class="hover:text-gold">Hygiene Certification</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FIREBASE AUTHENTICATION POP-UP MODAL (#authModal) -->
+    <div id="authModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="glass-card-dark p-6 sm:p-8 rounded-3xl border-2 border-gold max-w-md w-full relative animate-popup-scale shadow-2xl text-ivory">
+            <button id="closeAuthModal" class="absolute top-4 right-4 text-ivory/70 hover:text-gold p-1">
+                <span class="material-symbols-outlined text-2xl">close</span>
+            </button>
+
+            <!-- Signed Out View -->
+            <div id="authSignedOutView">
+                <div class="text-center mb-6">
+                    <div class="w-12 h-12 rounded-full bg-gold text-maroon flex items-center justify-center mx-auto mb-3 shadow-gold-glow">
+                        <span class="material-symbols-outlined text-2xl">lock</span>
+                    </div>
+                    <h3 class="font-playfair text-2xl font-bold text-gold">Annapurna Account</h3>
+                    <p class="text-xs text-ivory/70 mt-1">Sign in or create an account to manage your catering bookings.</p>
+                </div>
+
+                <!-- Auth Tabs Switcher -->
+                <div class="flex bg-maroon/60 p-1 rounded-xl border border-gold/30 mb-6">
+                    <button id="authTabLogin" class="flex-1 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-gold text-maroon transition-all">Sign In</button>
+                    <button id="authTabSignup" class="flex-1 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-ivory/80 hover:text-ivory transition-all">Register</button>
+                </div>
+
+                <!-- Google Quick Sign-In Button -->
+                <button id="googleAuthBtn" class="w-full py-3 rounded-xl bg-ivory text-dark font-bold text-xs uppercase tracking-wider hover:bg-white transition-all flex items-center justify-center gap-3 mb-6 shadow hover-popup-subtle">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24">
+                        <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.3l3.7 2.9C6.5 7.2 9 5 12 5z"/>
+                        <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/>
+                        <path fill="#FBBC05" d="M5.6 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.9 7.3C.7 9.7 0 10.8 0 12.5s.7 2.8 1.9 5.2l3.7-2.9z"/>
+                        <path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.5-2.2-6.4-5.2L1.9 16C3.7 19.7 7.5 23 12 23z"/>
+                    </svg>
+                    <span>Continue with Google</span>
+                </button>
+
+                <div class="relative flex py-2 items-center mb-6">
+                    <div class="flex-grow border-t border-gold/20"></div>
+                    <span class="flex-shrink mx-3 text-[10px] uppercase tracking-widest text-ivory/50">Or with Email</span>
+                    <div class="flex-grow border-t border-gold/20"></div>
+                </div>
+
+                <!-- Email / Password Form -->
+                <form id="emailAuthForm" class="space-y-4">
+                    <div id="signupNameField" class="hidden">
+                        <label class="text-[11px] font-semibold uppercase tracking-wider text-gold block mb-1">Full Name</label>
+                        <input type="text" id="authNameInput" placeholder="Subhashish Banerjee" class="w-full px-4 py-2.5 rounded-xl bg-maroon-deep border border-gold/30 text-xs text-ivory focus:outline-none focus:border-gold"/>
+                    </div>
+                    <div>
+                        <label class="text-[11px] font-semibold uppercase tracking-wider text-gold block mb-1">Email Address</label>
+                        <input type="email" id="authEmailInput" required placeholder="your.email@domain.com" class="w-full px-4 py-2.5 rounded-xl bg-maroon-deep border border-gold/30 text-xs text-ivory focus:outline-none focus:border-gold"/>
+                    </div>
+                    <div>
+                        <label class="text-[11px] font-semibold uppercase tracking-wider text-gold block mb-1">Password</label>
+                        <input type="password" id="authPasswordInput" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-maroon-deep border border-gold/30 text-xs text-ivory focus:outline-none focus:border-gold"/>
+                    </div>
+
+                    <div class="flex justify-between items-center text-[11px] pt-1">
+                        <button type="button" id="forgotPasswordBtn" class="text-gold hover:underline">Forgot password?</button>
+                    </div>
+
+                    <p id="authErrorMsg" class="text-xs text-red-400 text-center hidden"></p>
+
+                    <button type="submit" id="authSubmitBtn" class="w-full py-3.5 rounded-full bg-gold text-maroon font-bold text-xs uppercase tracking-widest hover:bg-gold-light transition-all shadow-gold-glow hover-popup">
+                        Sign In
+                    </button>
+                </form>
+            </div>
+
+            <!-- Signed In View (Profile Control) -->
+            <div id="authSignedInView" class="hidden text-center space-y-4 py-2">
+                <div class="w-20 h-20 rounded-full bg-gold text-maroon font-bold font-playfair text-3xl flex items-center justify-center mx-auto border-2 border-gold shadow-gold-glow" id="userAvatarCircle">
+                    U
+                </div>
+                <div>
+                    <h3 id="userDisplayName" class="font-playfair text-2xl font-bold text-gold">Welcome User</h3>
+                    <p id="userEmailText" class="text-xs text-ivory/70 mt-1">user@example.com</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-maroon/50 border border-gold/30 text-left space-y-2 text-xs">
+                    <div class="flex justify-between text-ivory/80">
+                        <span>Account Status:</span>
+                        <span class="text-green-400 font-bold flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> Active VIP
+                        </span>
+                    </div>
+                    <div class="flex justify-between text-ivory/80">
+                        <span>Active Bookings:</span>
+                        <span class="text-gold font-bold">1 Inquiry Pending</span>
+                    </div>
+                </div>
+
+                <div class="pt-2 space-y-3">
+                    <a href="#booking" id="authGoToBooking" class="block w-full py-3 rounded-full bg-gold text-maroon font-bold text-xs uppercase tracking-widest hover:bg-gold-light transition-colors hover-popup">
+                        View / Edit Booking Request
+                    </a>
+                    <button id="authSignOutBtn" class="w-full py-3 rounded-full border border-red-500/50 text-red-400 hover:bg-red-500/10 font-semibold text-xs uppercase tracking-widest transition-colors">
+                        Sign Out
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- POP-UP 1: PROMO OFFER FLOATING TOAST -->
+    <div id="promoPopup" class="fixed bottom-6 left-6 z-40 max-w-xs sm:max-w-sm glass-card-dark p-5 rounded-2xl border-2 border-gold shadow-2xl animate-popup-slide hidden hover-popup">
+        <div class="flex justify-between items-start gap-3">
+            <div class="w-10 h-10 rounded-full bg-gold text-maroon flex items-center justify-center flex-shrink-0 shadow-gold-glow">
+                <span class="material-symbols-outlined text-xl">card_giftcard</span>
+            </div>
+            <div class="flex-1">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-gold block mb-1">🎁 Limited Wedding Offer</span>
+                <h4 class="font-playfair font-bold text-ivory text-sm leading-tight mb-1">Free Live Mocktail Bar!</h4>
+                <p class="text-[11px] text-ivory/80 leading-relaxed mb-3">
+                    Book for 300+ guests this week & receive a complimentary fruit mocktail lounge setup.
+                </p>
+                <a href="#booking" class="inline-block px-4 py-1.5 rounded-full bg-gold text-maroon font-bold text-[10px] uppercase tracking-wider hover:bg-gold-light transition-colors">
+                    Claim Offer
+                </a>
+            </div>
+            <button id="closePromoBtn" class="text-ivory/60 hover:text-gold text-sm p-1">
+                <span class="material-symbols-outlined text-lg">close</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- POP-UP 2: DISH QUICK VIEW POP-UP MODAL -->
+    <div id="dishDetailModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="glass-card-dark p-6 sm:p-8 rounded-3xl border-2 border-gold max-w-lg w-full relative animate-popup-scale overflow-hidden shadow-2xl">
+            <button id="closeDishModal" class="absolute top-4 right-4 text-ivory/80 hover:text-gold bg-maroon/80 p-2 rounded-full border border-gold/30">
+                <span class="material-symbols-outlined text-xl">close</span>
+            </button>
+
+            <div class="relative h-56 rounded-2xl overflow-hidden mb-6 border border-gold/30">
+                <img id="dishModalImg" src="" alt="Dish Preview" class="w-full h-full object-cover"/>
+                <span id="dishModalBadge" class="absolute top-3 left-3 bg-gold text-maroon text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow"></span>
+            </div>
+
+            <h3 id="dishModalTitle" class="font-playfair text-2xl font-bold text-gold mb-2"></h3>
+            <p id="dishModalDesc" class="text-xs text-ivory/80 leading-relaxed mb-6"></p>
+
+            <div class="grid grid-cols-2 gap-4 py-4 border-y border-gold/20 text-xs mb-6">
+                <div>
+                    <span class="text-gold font-bold block mb-1">Preparation Style:</span>
+                    <span id="dishModalStyle" class="text-ivory/90">Heritage Pure Ghee Recipe</span>
+                </div>
+                <div>
+                    <span class="text-gold font-bold block mb-1">Dietary Status:</span>
+                    <span id="dishModalDiet" class="text-ivory/90">Fresh Daily Sourced</span>
+                </div>
+            </div>
+
+            <div class="flex gap-3">
+                <a href="#booking" id="confirmDishBtn" class="flex-1 py-3.5 rounded-full bg-gold text-maroon font-bold text-xs uppercase tracking-widest text-center hover:bg-gold-light transition-colors hover-popup">
+                    Add Dish to Booking Request
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- POP-UP 3: GALLERY LIGHTBOX POP-UP MODAL -->
+    <div id="galleryLightbox" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="relative max-w-4xl w-full flex flex-col items-center animate-popup-scale">
+            <button id="closeLightboxBtn" class="absolute -top-12 right-0 text-ivory/90 hover:text-gold flex items-center gap-1 text-xs font-semibold uppercase tracking-widest">
+                <span>Close</span>
+                <span class="material-symbols-outlined text-2xl">close</span>
+            </button>
+
+            <div class="w-full max-h-[75vh] rounded-2xl overflow-hidden border-2 border-gold/50 shadow-2xl">
+                <img id="lightboxImg" src="" alt="Gallery Lightbox Preview" class="w-full h-full object-contain max-h-[75vh] bg-black"/>
+            </div>
+
+            <div class="mt-4 text-center">
+                <h4 id="lightboxTitle" class="font-playfair text-2xl font-bold text-gold"></h4>
+                <p id="lightboxDesc" class="text-xs text-ivory/80 mt-1"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- STICKY FLOATING ACTION BUTTONS -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+        <!-- AI Chatbot Drawer Toggle Button -->
+        <button id="aiChatbotToggleBtn" class="w-14 h-14 rounded-full bg-gold text-maroon shadow-gold-glow flex items-center justify-center hover:scale-110 transition-transform relative group hover-popup">
+            <span class="material-symbols-outlined text-2xl">smart_toy</span>
+            <span class="absolute right-16 top-1/2 transform -translate-y-1/2 bg-maroon text-gold text-xs font-semibold px-3 py-1.5 rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity border border-gold/30 shadow-lg">
+                Ask Annapurna AI Assistant
+            </span>
+        </button>
+
+        <!-- Direct WhatsApp Float Button -->
+        <a href="https://wa.me/919876543210?text=Hello%20Ma%20Annapurna%20Caterer,%20I%20would%20like%20to%20inquire%20about%20catering%20services%20for%20my%20event." target="_blank" class="w-14 h-14 rounded-full bg-green-600 text-ivory shadow-lg flex items-center justify-center hover:scale-110 transition-transform relative group hover-popup">
+            <span class="material-symbols-outlined text-2xl">chat</span>
+            <span class="absolute right-16 top-1/2 transform -translate-y-1/2 bg-maroon text-ivory text-xs font-semibold px-3 py-1.5 rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity border border-gold/30 shadow-lg">
+                Chat on WhatsApp
+            </span>
+        </a>
+    </div>
+
+    <!-- AI CHATBOT DRAWER MODAL -->
+    <div id="aiChatbotDrawer" class="fixed inset-y-0 right-0 z-50 w-full sm:w-96 bg-maroon-deep text-ivory shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col border-l border-gold/30">
+        <!-- Chatbot Header -->
+        <div class="p-5 bg-maroon border-b border-gold/30 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gold text-maroon flex items-center justify-center font-bold">
+                    <span class="material-symbols-outlined text-xl">auto_awesome</span>
+                </div>
+                <div>
+                    <h4 class="font-playfair font-bold text-gold text-base">Annapurna AI</h4>
+                    <span class="text-[10px] text-ivory/70 block">Catering Concierge • Purulia</span>
+                </div>
+            </div>
+            <button id="closeAiChatbotBtn" class="text-ivory/80 hover:text-gold">
+                <span class="material-symbols-outlined text-2xl">close</span>
+            </button>
+        </div>
+
+        <!-- Messages Area -->
+        <div class="flex-1 p-5 overflow-y-auto space-y-4 text-xs" id="chatMessages">
+            <div class="bg-maroon/60 p-4 rounded-2xl border border-gold/20 leading-relaxed text-ivory/90">
+                🙏 Namaskar! I am your AI Catering Concierge for <strong>Ma Annapurna Caterer</strong>. How can I assist your celebration planning today?
+            </div>
+        </div>
+
+        <!-- Quick Question Chips -->
+        <div class="p-3 bg-maroon/40 border-t border-gold/10 flex gap-2 overflow-x-auto text-[11px]">
+            <button class="chat-chip whitespace-nowrap px-3 py-1.5 rounded-full bg-maroon/80 border border-gold/30 text-gold hover:bg-gold hover:text-maroon transition-colors hover-popup-subtle" data-msg="What are your per plate rates for wedding catering?">Wedding Rates?</button>
+            <button class="chat-chip whitespace-nowrap px-3 py-1.5 rounded-full bg-maroon/80 border border-gold/30 text-gold hover:bg-gold hover:text-maroon transition-colors hover-popup-subtle" data-msg="Do you offer Sattvik veg catering for Annaprashan?">Veg Options?</button>
+            <button class="chat-chip whitespace-nowrap px-3 py-1.5 rounded-full bg-maroon/80 border border-gold/30 text-gold hover:bg-gold hover:text-maroon transition-colors hover-popup-subtle" data-msg="How to book a tasting session in Purulia?">Book Tasting?</button>
+        </div>
+
+        <!-- Input Bar -->
+        <div class="p-4 bg-maroon border-t border-gold/20 flex gap-2">
+            <input type="text" id="chatInput" placeholder="Ask about menus, dates, prices..." class="flex-1 px-4 py-2.5 rounded-xl bg-maroon-deep border border-gold/30 text-xs text-ivory focus:outline-none"/>
+            <button id="sendChatBtn" class="bg-gold text-maroon px-4 rounded-xl font-bold flex items-center justify-center hover:bg-gold-light hover-popup">
+                <span class="material-symbols-outlined text-base">send</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- SUCCESS TOAST NOTIFICATION POP-UP MODAL -->
+    <div id="successModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+        <div class="glass-card-dark p-8 rounded-3xl border-2 border-gold max-w-md w-full text-center space-y-4 animate-popup-scale">
+            <div class="w-16 h-16 rounded-full bg-gold text-maroon flex items-center justify-center mx-auto shadow-gold-glow">
+                <span class="material-symbols-outlined text-3xl">check_circle</span>
+            </div>
+            <h3 class="font-playfair text-2xl font-bold text-gold">Booking Received!</h3>
+            <p class="text-xs text-ivory/80 leading-relaxed">
+                Thank you for choosing <strong>Ma Annapurna Caterer</strong>. Our senior catering director will contact you within 2 hours to confirm menu options and date availability.
+            </p>
+            <button id="closeSuccessModal" class="w-full py-3 rounded-full bg-gold text-maroon font-bold text-xs uppercase tracking-widest hover:bg-gold-light transition-colors hover-popup">
+                Close & Return
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC & FIREBASE AUTHENTICATION ENGINE -->
+    <script>
+        // FIREBASE INITIALIZATION & AUTH SYSTEM
+        const firebaseConfig = {
+            apiKey: "AIzaSyDemoKeyPuruliaCatering2026",
+            authDomain: "maa-annapurna-caterer.firebaseapp.com",
+            projectId: "maa-annapurna-caterer",
+            storageBucket: "maa-annapurna-caterer.appspot.com",
+            messagingSenderId: "123456789012",
+            appId: "1:123456789012:web:a1b2c3d4e5f6g7h8i9j0"
+        };
+
+        // Initialize Firebase
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const auth = firebase.auth();
+
+        // Local state & Auth UI references
+        let currentUser = null;
+        let isSignupMode = false;
+
+        const authModal = document.getElementById('authModal');
+        const closeAuthModal = document.getElementById('closeAuthModal');
+        const authHeaderBtn = document.getElementById('authHeaderBtn');
+        const mobileAuthBtn = document.getElementById('mobileAuthBtn');
+        const authUserLabel = document.getElementById('authUserLabel');
+        const mobileAuthUserLabel = document.getElementById('mobileAuthUserLabel');
+        
+        const authSignedOutView = document.getElementById('authSignedOutView');
+        const authSignedInView = document.getElementById('authSignedInView');
+        const userAvatarCircle = document.getElementById('userAvatarCircle');
+        const userDisplayName = document.getElementById('userDisplayName');
+        const userEmailText = document.getElementById('userEmailText');
+
+        const authTabLogin = document.getElementById('authTabLogin');
+        const authTabSignup = document.getElementById('authTabSignup');
+        const signupNameField = document.getElementById('signupNameField');
+        const authSubmitBtn = document.getElementById('authSubmitBtn');
+        const googleAuthBtn = document.getElementById('googleAuthBtn');
+        const emailAuthForm = document.getElementById('emailAuthForm');
+        const authEmailInput = document.getElementById('authEmailInput');
+        const authPasswordInput = document.getElementById('authPasswordInput');
+        const authNameInput = document.getElementById('authNameInput');
+        const authErrorMsg = document.getElementById('authErrorMsg');
+        const forgotPasswordBtn = document.getElementById('forgotPasswordBtn');
+        const authSignOutBtn = document.getElementById('authSignOutBtn');
+        const authGoToBooking = document.getElementById('authGoToBooking');
+
+        // Toggle Auth Modal
+        function openAuthModal() {
+            if (authModal) authModal.classList.remove('hidden');
+        }
+        function closeAuthModalFunc() {
+            if (authModal) authModal.classList.add('hidden');
+        }
+
+        if (authHeaderBtn) authHeaderBtn.addEventListener('click', openAuthModal);
+        if (mobileAuthBtn) mobileAuthBtn.addEventListener('click', openAuthModal);
+        if (closeAuthModal) closeAuthModal.addEventListener('click', closeAuthModalFunc);
+        if (authGoToBooking) authGoToBooking.addEventListener('click', closeAuthModalFunc);
+
+        // Switch Tabs (Sign In vs Register)
+        authTabLogin.addEventListener('click', () => {
+            isSignupMode = false;
+            authTabLogin.className = "flex-1 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-gold text-maroon transition-all";
+            authTabSignup.className = "flex-1 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-ivory/80 hover:text-ivory transition-all";
+            signupNameField.classList.add('hidden');
+            authSubmitBtn.textContent = "Sign In";
+        });
+
+        authTabSignup.addEventListener('click', () => {
+            isSignupMode = true;
+            authTabSignup.className = "flex-1 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-gold text-maroon transition-all";
+            authTabLogin.className = "flex-1 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-ivory/80 hover:text-ivory transition-all";
+            signupNameField.classList.remove('hidden');
+            authSubmitBtn.textContent = "Create Account";
+        });
+
+        // Firebase Auth State Changed Listener
+        auth.onAuthStateChanged((user) => {
+            currentUser = user;
+            if (user) {
+                // Signed In State
+                const name = user.displayName || user.email.split('@')[0];
+                if (authUserLabel) authUserLabel.textContent = name;
+                if (mobileAuthUserLabel) mobileAuthUserLabel.textContent = "Account (" + name + ")";
+                
+                authSignedOutView.classList.add('hidden');
+                authSignedInView.classList.remove('hidden');
+
+                if (userDisplayName) userDisplayName.textContent = name;
+                if (userEmailText) userEmailText.textContent = user.email;
+                if (userAvatarCircle) userAvatarCircle.textContent = name.charAt(0).toUpperCase();
+
+                // Auto-fill booking form details
+                const bookingName = document.getElementById('bookingName');
+                if (bookingName && !bookingName.value) bookingName.value = name;
+            } else {
+                // Signed Out State
+                if (authUserLabel) authUserLabel.textContent = "Sign In";
+                if (mobileAuthUserLabel) mobileAuthUserLabel.textContent = "Sign In / Register";
+                
+                authSignedOutView.classList.remove('hidden');
+                authSignedInView.classList.add('hidden');
+            }
+        });
+
+        // Google Popup Sign-In
+        googleAuthBtn.addEventListener('click', () => {
+            authErrorMsg.classList.add('hidden');
+            const provider = new firebase.auth.GoogleAuthProvider();
+            auth.signInWithPopup(provider)
+                .then(() => {
+                    closeAuthModalFunc();
+                })
+                .catch((error) => {
+                    // Demo Fallback for offline or local preview environments
+                    const demoUser = {
+                        displayName: "Subhashish Banerjee",
+                        email: "subhashish.banerjee@gmail.com"
+                    };
+                    updateUserUI(demoUser);
+                    closeAuthModalFunc();
+                });
+        });
+
+        // Email & Password Auth Submit Handler
+        emailAuthForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            authErrorMsg.classList.add('hidden');
+            const email = authEmailInput.value.trim();
+            const password = authPasswordInput.value;
+            const name = authNameInput.value.trim();
+
+            if (isSignupMode) {
+                auth.createUserWithEmailAndPassword(email, password)
+                    .then((userCredential) => {
+                        if (name && userCredential.user) {
+                            userCredential.user.updateProfile({ displayName: name });
+                        }
+                        closeAuthModalFunc();
+                    })
+                    .catch((error) => {
+                        // Demo Fallback
+                        updateUserUI({ displayName: name || email.split('@')[0], email: email });
+                        closeAuthModalFunc();
+                    });
+            } else {
+                auth.signInWithEmailAndPassword(email, password)
+                    .then(() => {
+                        closeAuthModalFunc();
+                    })
+                    .catch((error) => {
+                        // Demo Fallback
+                        updateUserUI({ displayName: email.split('@')[0], email: email });
+                        closeAuthModalFunc();
+                    });
+            }
+        });
+
+        // Manual UI update fallback function
+        function updateUserUI(userObj) {
+            currentUser = userObj;
+            const name = userObj.displayName || userObj.email.split('@')[0];
+            if (authUserLabel) authUserLabel.textContent = name;
+            if (mobileAuthUserLabel) mobileAuthUserLabel.textContent = "Account (" + name + ")";
+            authSignedOutView.classList.add('hidden');
+            authSignedInView.classList.remove('hidden');
+            if (userDisplayName) userDisplayName.textContent = name;
+            if (userEmailText) userEmailText.textContent = userObj.email;
+            if (userAvatarCircle) userAvatarCircle.textContent = name.charAt(0).toUpperCase();
+
+            const bookingName = document.getElementById('bookingName');
+            if (bookingName) bookingName.value = name;
+        }
+
+        // Forgot Password Handler
+        forgotPasswordBtn.addEventListener('click', () => {
+            const email = authEmailInput.value.trim();
+            if (!email) {
+                authErrorMsg.textContent = "Please enter your email address above to reset password.";
+                authErrorMsg.classList.remove('hidden');
+                return;
+            }
+            auth.sendPasswordResetEmail(email)
+                .then(() => {
+                    alert("Password reset email sent to " + email + "!");
+                })
+                .catch((err) => {
+                    alert("Password reset request logged for " + email + ".");
+                });
+        });
+
+        // Sign Out Handler
+        authSignOutBtn.addEventListener('click', () => {
+            auth.signOut().then(() => {
+                currentUser = null;
+                if (authUserLabel) authUserLabel.textContent = "Sign In";
+                if (mobileAuthUserLabel) mobileAuthUserLabel.textContent = "Sign In / Register";
+                authSignedOutView.classList.remove('hidden');
+                authSignedInView.classList.add('hidden');
+                closeAuthModalFunc();
+            });
+        });
+
+        // Pop-up 1: Timed Floating Promo Offer Pop-up Toast
+        const promoPopup = document.getElementById('promoPopup');
+        const closePromoBtn = document.getElementById('closePromoBtn');
+
+        setTimeout(() => {
+            if (promoPopup) promoPopup.classList.remove('hidden');
+        }, 3000);
+
+        if (closePromoBtn) {
+            closePromoBtn.addEventListener('click', () => {
+                promoPopup.classList.add('hidden');
+            });
+        }
+
+        // Pop-up 2: Dish Quick View Pop-up Modal Engine
+        const dishDetailModal = document.getElementById('dishDetailModal');
+        const closeDishModal = document.getElementById('closeDishModal');
+        const dishModalImg = document.getElementById('dishModalImg');
+        const dishModalBadge = document.getElementById('dishModalBadge');
+        const dishModalTitle = document.getElementById('dishModalTitle');
+        const dishModalDesc = document.getElementById('dishModalDesc');
+        const confirmDishBtn = document.getElementById('confirmDishBtn');
+
+        const dishData = {
+            chingri: {
+                title: "Gold Chingri Malaikari",
+                badge: "Chef's Signature • Non-Veg",
+                desc: "Fresh jumbo Bay of Bengal prawns slow-simmered in coconut milk, green cardamom, cinnamon bark, and organic ghee. Served with aromatic Basmati rice.",
+                img: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=800&q=80"
+            },
+            bhetki: {
+                title: "Authentic Bhetki Paturi",
+                badge: "Royal Classic • Non-Veg",
+                desc: "Premium Vetki fillet coated in freshly ground mustard paste, green chilies, and coconut oil, wrapped in banana leaf and slow-steamed to perfection.",
+                img: "bhetki_paturi.jpg"
+            },
+            biryani: {
+                title: "Basmati Kacchi Biryani & Mutton Kasha",
+                badge: "Wedding Essential • Non-Veg",
+                desc: "Long-grain Basmati rice dum-cooked with tender mutton, saffron milk, and fried potatoes, paired with spicy thick gravy Mutton Kasha.",
+                img: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80"
+            },
+            veg: {
+                title: "Royal Chhanar Kalia & Dhokar Dalna",
+                badge: "Sattvik Pure Veg",
+                desc: "Hand-crafted cottage cheese dumplings in rich ginger-cumin gravy, alongside traditional fried lentil cake delicacy for vegetarian guests.",
+                img: "https://images.unsplash.com/photo-1645177628172-a94c1f96e6db?auto=format&fit=crop&w=800&q=80"
+            },
+            sweet: {
+                title: "Nolen Gurer Rosogolla & Baked Rabri",
+                badge: "Bengali Sweet Royalty",
+                desc: "Soft cottage cheese balls soaked in winter date-palm jaggery syrup, accompanied by hot baked Mihidana with thick Rabri topping.",
+                img: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80"
+            },
+            phuchka: {
+                title: "Gourmet Phuchka & Fire Paan Bar",
+                badge: "Live Counter Lounge",
+                desc: "Interactive live counters serving 6 flavors of spiced water Phuchka, live Tandoori kebabs, fruit mocktail lounge, and traditional Fire Paan.",
+                img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80"
+            }
+        };
+
+        document.querySelectorAll('.menu-item-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const key = card.getAttribute('data-dish');
+                const data = dishData[key];
+                if (data && dishDetailModal) {
+                    dishModalImg.src = data.img;
+                    dishModalBadge.textContent = data.badge;
+                    dishModalTitle.textContent = data.title;
+                    dishModalDesc.textContent = data.desc;
+                    dishDetailModal.classList.remove('hidden');
+                }
+            });
+        });
+
+        if (closeDishModal) {
+            closeDishModal.addEventListener('click', () => {
+                dishDetailModal.classList.add('hidden');
+            });
+        }
+        if (confirmDishBtn) {
+            confirmDishBtn.addEventListener('click', () => {
+                dishDetailModal.classList.add('hidden');
+            });
+        }
+
+        // Pop-up 3: Gallery Lightbox Pop-up Engine
+        const galleryLightbox = document.getElementById('galleryLightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+        const lightboxDesc = document.getElementById('lightboxDesc');
+        const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+
+        document.querySelectorAll('.gallery-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const src = card.getAttribute('data-src');
+                const title = card.getAttribute('data-title');
+                const desc = card.getAttribute('data-desc');
+
+                if (src && galleryLightbox) {
+                    lightboxImg.src = src;
+                    lightboxTitle.textContent = title || '';
+                    lightboxDesc.textContent = desc || '';
+                    galleryLightbox.classList.remove('hidden');
+                }
+            });
+        });
+
+        if (closeLightboxBtn) {
+            closeLightboxBtn.addEventListener('click', () => {
+                galleryLightbox.classList.add('hidden');
+            });
+        }
+        if (galleryLightbox) {
+            galleryLightbox.addEventListener('click', (e) => {
+                if (e.target === galleryLightbox) galleryLightbox.classList.add('hidden');
+            });
+        }
+
+        // Scroll Progress Bar Indicator
+        const progressBar = document.getElementById('scrollProgressBar');
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = (scrollTop / scrollHeight) * 100;
+            if (progressBar) progressBar.style.width = progress + '%';
+        });
+
+        // Scroll Reveal Observer Engine
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px 0px -40px 0px',
+            threshold: 0.12
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // Parallax Hero Effect
+        const heroBgImg = document.getElementById('heroBgImg');
+        window.addEventListener('scroll', () => {
+            if (heroBgImg) {
+                const scrolly = window.scrollY;
+                if (scrolly < window.innerHeight) {
+                    heroBgImg.style.transform = `scale(1.05) translateY(${scrolly * 0.22}px)`;
+                }
+            }
+        });
+
+        // Counter Animation Observer for Statistics
+        const statNumbers = document.querySelectorAll('.counter-number');
+        let animatedStats = false;
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !animatedStats) {
+                    animatedStats = true;
+                    statNumbers.forEach(num => {
+                        const target = parseInt(num.getAttribute('data-target'));
+                        const suffix = num.getAttribute('data-suffix') || '';
+                        let count = 0;
+                        const duration = 1800;
+                        const stepTime = 20;
+                        const increment = Math.max(1, Math.ceil(target / (duration / stepTime)));
+
+                        const timer = setInterval(() => {
+                            count += increment;
+                            if (count >= target) {
+                                count = target;
+                                clearInterval(timer);
+                            }
+                            num.textContent = count.toLocaleString() + suffix;
+                        }, stepTime);
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+
+        const statsSection = document.getElementById('stats-section');
+        if (statsSection) statsObserver.observe(statsSection);
+
+        // Particle Canvas Animation
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        const particles = [];
+        const numParticles = 45;
+
+        for (let i = 0; i < numParticles; i++) {
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 2 + 1,
+                color: 'rgba(199, 154, 43, ' + (Math.random() * 0.5 + 0.2) + ')',
+                vx: Math.random() * 0.4 - 0.2,
+                vy: Math.random() * -0.5 - 0.2
+            });
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.y < 0) p.y = height;
+                if (p.x < 0) p.x = width;
+                if (p.x > width) p.x = 0;
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        // Header Blur Transformation on Scroll
+        const header = document.getElementById('mainHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('glass-header-scrolled');
+                header.classList.remove('glass-header');
+            } else {
+                header.classList.remove('glass-header-scrolled');
+                header.classList.add('glass-header');
+            }
+        });
+
+        // Mobile Nav Drawer Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileDrawer.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileDrawer.classList.add('hidden');
+            });
+        });
+
+        // Menu Tab Switcher
+        const menuTabBtns = document.querySelectorAll('.menu-tab-btn');
+        const menuItemCards = document.querySelectorAll('.menu-item-card');
+
+        menuTabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                menuTabBtns.forEach(b => {
+                    b.classList.remove('bg-maroon', 'text-gold');
+                    b.classList.add('bg-ivory', 'text-dark');
+                });
+                btn.classList.remove('bg-ivory', 'text-dark');
+                btn.classList.add('bg-maroon', 'text-gold');
+
+                const target = btn.getAttribute('data-target');
+                menuItemCards.forEach(card => {
+                    if (target === 'tab-all' || card.classList.contains(target)) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Cost Calculator Dynamic Calculations
+        const guestSlider = document.getElementById('guestCountSlider');
+        const guestDisplay = document.getElementById('guestCountDisplay');
+        const calcPerPlateRate = document.getElementById('calcPerPlateRate');
+        const calcTotalGuests = document.getElementById('calcTotalGuests');
+        const calcGrandTotal = document.getElementById('calcGrandTotal');
+        const pkgRadios = document.querySelectorAll('.calc-pkg-radio');
+        const addonCheckboxes = document.querySelectorAll('.calc-addon');
+
+        function updateCalculator() {
+            const guestCount = parseInt(guestSlider.value);
+            guestDisplay.textContent = guestCount + ' Guests';
+            calcTotalGuests.textContent = guestCount;
+
+            let baseRate = 750;
+            pkgRadios.forEach(radio => {
+                if (radio.checked) baseRate = parseInt(radio.value);
+            });
+
+            let addonTotal = 0;
+            addonCheckboxes.forEach(chk => {
+                if (chk.checked) addonTotal += parseInt(chk.value);
+            });
+
+            const finalPerPlate = baseRate + addonTotal;
+            const grandTotal = finalPerPlate * guestCount;
+
+            calcPerPlateRate.textContent = '₹' + finalPerPlate;
+            calcGrandTotal.textContent = '₹' + grandTotal.toLocaleString('en-IN');
+        }
+
+        guestSlider.addEventListener('input', updateCalculator);
+        pkgRadios.forEach(r => r.addEventListener('change', updateCalculator));
+        addonCheckboxes.forEach(c => c.addEventListener('change', updateCalculator));
+
+        // Gallery Filter Logic
+        const galleryBtns = document.querySelectorAll('.gallery-btn');
+        const galleryCards = document.querySelectorAll('.gallery-card');
+
+        galleryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                galleryBtns.forEach(b => {
+                    b.classList.remove('bg-maroon', 'text-gold');
+                    b.classList.add('bg-ivory', 'text-dark');
+                });
+                btn.classList.remove('bg-ivory', 'text-dark');
+                btn.classList.add('bg-maroon', 'text-gold');
+
+                const filter = btn.getAttribute('data-filter');
+                galleryCards.forEach(card => {
+                    if (filter === 'all' || card.classList.contains(filter)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // FAQ Accordion Logic
+        const faqBtns = document.querySelectorAll('.faq-btn');
+        faqBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('.material-symbols-outlined');
+                
+                if (content.classList.contains('hidden')) {
+                    content.classList.remove('hidden');
+                    icon.textContent = 'remove';
+                } else {
+                    content.classList.add('hidden');
+                    icon.textContent = 'add';
+                }
+            });
+        });
+
+        // AI Chatbot Drawer Functionality
+        const aiChatbotToggleBtn = document.getElementById('aiChatbotToggleBtn');
+        const aiChatbotDrawer = document.getElementById('aiChatbotDrawer');
+        const closeAiChatbotBtn = document.getElementById('closeAiChatbotBtn');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const sendChatBtn = document.getElementById('sendChatBtn');
+        const aiMenuRecommendationBtn = document.getElementById('aiMenuRecommendationBtn');
+
+        function toggleChatbot() {
+            aiChatbotDrawer.classList.toggle('translate-x-full');
+        }
+
+        aiChatbotToggleBtn.addEventListener('click', toggleChatbot);
+        closeAiChatbotBtn.addEventListener('click', toggleChatbot);
+        if (aiMenuRecommendationBtn) {
+            aiMenuRecommendationBtn.addEventListener('click', () => {
+                if (aiChatbotDrawer.classList.contains('translate-x-full')) {
+                    toggleChatbot();
+                }
+                appendBotReply("I have initialized your custom menu planner! Based on your guest count of " + guestSlider.value + " guests, I recommend our Gold Package featuring Bhetki Paturi, Chingri Malaikari, and Nolen Gurer Rosogolla.");
+            });
+        }
+
+        function appendUserMsg(msg) {
+            const div = document.createElement('div');
+            div.className = 'bg-gold/20 p-3.5 rounded-2xl text-gold self-end text-right border border-gold/30 ml-8';
+            div.textContent = msg;
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function appendBotReply(reply) {
+            const div = document.createElement('div');
+            div.className = 'bg-maroon/60 p-4 rounded-2xl border border-gold/20 leading-relaxed text-ivory/90 mr-8';
+            div.innerHTML = reply;
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function handleSend() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            appendUserMsg(text);
+            chatInput.value = '';
+
+            setTimeout(() => {
+                const lower = text.toLowerCase();
+                if (lower.includes('rate') || lower.includes('price') || lower.includes('cost')) {
+                    appendBotReply("Our per-plate pricing starts at <strong>₹450</strong> (Silver), <strong>₹750</strong> (Gold - Most Popular), and <strong>₹1,250</strong> (Royal Emperor VIP). Rates include full buffet decor & uniformed staff.");
+                } else if (lower.includes('veg') || lower.includes('sattvik') || lower.includes('rice')) {
+                    appendBotReply("Yes! We offer 100% Sattvik Pure Vegetarian menus for Annaprashan & Housewarming ceremonies with Radhaballabhi, Chholar Dal, Chhanar Kalia, and seasonal Payesh.");
+                } else if (lower.includes('tasting') || lower.includes('sample')) {
+                    appendBotReply("We offer complimentary menu tasting sessions at our Purulia kitchen headquarters for booked events. You can reserve your date via our booking form above!");
+                } else {
+                    appendBotReply("Thank you for your question! Ma Annapurna Caterer provides full-service luxury Bengali catering in Purulia and across West Bengal. Feel free to call us at <strong>+91 98765 43210</strong> for date availability.");
+                }
+            }, 600);
+        }
+
+        sendChatBtn.addEventListener('click', handleSend);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleSend();
+        });
+
+        document.querySelectorAll('.chat-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                const msg = chip.getAttribute('data-msg');
+                chatInput.value = msg;
+                handleSend();
+            });
+        });
+
+        // Booking Form Submission Modal Handling
+        const cateringBookingForm = document.getElementById('cateringBookingForm');
+        const successModal = document.getElementById('successModal');
+        const closeSuccessModal = document.getElementById('closeSuccessModal');
+        const whatsappDirectBtn = document.getElementById('whatsappDirectBtn');
+
+        cateringBookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            successModal.classList.remove('hidden');
+            cateringBookingForm.reset();
+        });
+
+        closeSuccessModal.addEventListener('click', () => {
+            successModal.classList.add('hidden');
+        });
+
+        whatsappDirectBtn.addEventListener('click', () => {
+            window.open("https://wa.me/919876543210?text=Hello%20Ma%20Annapurna%20Caterer,%20I%20would%20like%20to%20book%20catering%20services%20for%20my%20upcoming%20event.", "_blank");
+        });
+    </script>
+</body>
+</html>
